@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — A&C Academy</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css"/>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css"/>
+  <style>
+    .lang-globe{background:none;border:none;cursor:pointer;font-size:1.2rem;padding:4px 8px;border-radius:8px;transition:background 0.2s;display:flex;align-items:center;}
+    .lang-globe:hover{background:var(--light);}
+    .lang-selector{position:relative;}
+    .lang-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(43,29,19,0.12);overflow:hidden;min-width:160px;z-index:9999;}
+    .lang-menu.open{display:block;}
+    .lang-item{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;font-size:.9rem;font-weight:500;transition:background 0.15s;border-bottom:1px solid var(--line);color:var(--ink);}
+    .lang-item:last-child{border-bottom:none;}
+    .lang-item:hover{background:var(--bg-2);}
+    .lang-item.active{background:var(--bg-2);color:var(--primary);}
+    [dir="rtl"] .nav-container{flex-direction:row-reverse;}
+    [dir="rtl"] .nav-links{flex-direction:row-reverse;}
+    [dir="rtl"] .lang-menu{right:auto;left:0;}
+    [dir="rtl"] .contact-layout{direction:rtl;}
+    [dir="rtl"] .info-item{flex-direction:row-reverse;text-align:right;}
+
+    .contact-section{padding:80px 0;background:var(--bg-2);}
+    .contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start;}
+
+    .info-card{background:var(--bg);border-radius:16px;padding:36px;border:1px solid var(--line);}
+    .info-card h3{font-family:'Fraunces',serif;color:var(--ink);font-size:1.5rem;margin-bottom:28px;font-weight:300;}
+    .info-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--line);}
+    .info-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+    .info-icon{width:44px;height:44px;border-radius:12px;background:rgba(201,123,74,0.10);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .info-icon i{font-size:1.2rem;color:var(--primary);}
+    .info-item h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:4px;font-weight:600;}
+    .info-item p{color:var(--ink);font-size:0.95rem;line-height:1.6;}
+
+    .form-card{background:var(--bg);border-radius:16px;padding:36px;border:1px solid var(--line);}
+    .form-card h3{font-family:'Fraunces',serif;color:var(--ink);font-size:1.5rem;margin-bottom:8px;font-weight:300;}
+    .form-card>p{color:var(--ink-soft);margin-bottom:28px;font-size:0.9rem;}
+    .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
+    .form-group label{font-size:0.85rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;}
+    .form-group label i{color:var(--primary);font-size:0.9rem;}
+    .form-group input,.form-group select,.form-group textarea{padding:12px 16px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--font-body);font-size:0.95rem;color:var(--ink);background:var(--bg-2);outline:none;transition:border-color 0.2s,box-shadow 0.2s;width:100%;}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary);background:var(--bg);box-shadow:0 0 0 3px rgba(201,123,74,0.09);}
+    .form-group textarea{resize:vertical;min-height:130px;}
+    .form-group select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b7866' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;}
+
+    .send-btn{width:100%;padding:14px;background:var(--ink);color:var(--bg);border:none;border-radius:999px;font-size:0.95rem;font-weight:500;cursor:pointer;transition:all 0.2s;font-family:var(--font-body);display:flex;align-items:center;justify-content:center;gap:10px;}
+    .send-btn:hover{background:var(--primary-deep);transform:translateY(-1px);}
+
+    .success-msg{display:none;background:rgba(201,123,74,0.10);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center;margin-top:16px;font-weight:500;align-items:center;justify-content:center;gap:8px;}
+    .success-msg i{color:var(--primary);}
+    .success-msg.show{display:flex;}
+
+    .map-section{padding:0 0 80px;background:var(--bg-2);}
+    .map-embed{border-radius:16px;height:340px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);border:2px dashed var(--line);gap:10px;}
+    .map-embed i{font-size:2.5rem;color:var(--primary);}
+
+    @media(max-width:768px){.contact-layout{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo"><img src="../images/logo.png" alt="A&C Academy" class="logo-img"/></div>
+      <ul class="nav-links">
+        <li><a href="../index.html" data-i18n="nav_accueil">Accueil</a></li>
+        <li><a href="../index.html#apropos" data-i18n="nav_apropos">À propos</a></li>
+        <li><a href="../index.html#niveaux" data-i18n="nav_filieres">Filières</a></li>
+        <li><a href="actualites.html" data-i18n="nav_actualites">Actualités</a></li>
+        <li><a href="inscription.html" data-i18n="nav_inscription">Inscription</a></li>
+        <li><a href="contact.html" class="active" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <div class="lang-selector">
+        <button class="lang-globe" onclick="toggleLangMenu()"><i class="fi fi-rr-globe"></i></button>
+        <div class="lang-menu" id="langMenu">
+          <div class="lang-item" onclick="setLang('fr')">🇫🇷 Français</div>
+          <div class="lang-item" onclick="setLang('en')">🇬🇧 English</div>
+          <div class="lang-item" onclick="setLang('ar')">🇸🇦 العربية</div>
+        </div>
+      </div>
+      <a href="inscription.html" class="btn-nav" data-i18n="nav_inscrire">S'inscrire</a>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1 data-i18n="contact_page_titre">Contactez-nous</h1>
+    <p data-i18n="contact_page_desc">Nous sommes là pour répondre à toutes vos questions</p>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="info-card">
+          <h3 data-i18n="contact_coords">Nos coordonnées</h3>
+          <div class="info-item">
+            <div class="info-icon"><i class="fi fi-rr-marker"></i></div>
+            <div><h4 data-i18n="contact_adresse_label">Adresse</h4><p data-i18n="contact_adresse_val">Votre adresse complète<br>Sidi Bel Abbés, Algérie</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fi fi-rr-phone-call"></i></div>
+            <div><h4 data-i18n="contact_tel_label">Téléphone</h4><p>+213 657 10 17 66</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fi fi-rr-envelope"></i></div>
+            <div><h4>Email</h4><p>a.c.academy220@gmail.com</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fi fi-rr-clock"></i></div>
+            <div><h4 data-i18n="contact_horaire_label">Horaires</h4><p data-i18n="contact_horaire_val">Dimanche – Jeudi : 8h00 – 17h00<br>Samedi : 9h00 – 12h00<br>Vendredi : Fermé</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fi fi-rr-graduation-cap"></i></div>
+            <div><h4 data-i18n="contact_filieres_label">Nos filières</h4><p data-i18n="contact_filieres_val">Primaire · CEM · Lycée<br>Langues & Communication · Formation</p></div>
+          </div>
+        </div>
+        <div class="form-card">
+          <h3 data-i18n="contact_form_titre">Envoyer un message</h3>
+          <p data-i18n="contact_form_desc">Remplissez le formulaire, nous vous répondrons rapidement.</p>
+          <form id="contactForm">
+            <div class="form-group">
+              <label><i class="fi fi-rr-user"></i> <span data-i18n="contact_nom">Nom complet</span> *</label>
+              <input type="text" name="nom" required placeholder="Votre nom complet"/>
+            </div>
+            <div class="form-group">
+              <label><i class="fi fi-rr-phone-call"></i> <span data-i18n="contact_tel">Téléphone</span> *</label>
+              <input type="tel" name="tel" required placeholder="+213 XX XX XX XX"/>
+            </div>
+            <div class="form-group">
+              <label><i class="fi fi-rr-envelope"></i> Email</label>
+              <input type="email" name="email" placeholder="votre@email.com"/>
+            </div>
+            <div class="form-group">
+              <label><i class="fi fi-rr-list"></i> <span data-i18n="contact_sujet">Sujet</span></label>
+              <select name="sujet">
+                <option data-i18n="sujet1">Demande d'information</option>
+                <option data-i18n="sujet2">Inscription — Primaire</option>
+                <option data-i18n="sujet3">Inscription — CEM</option>
+                <option data-i18n="sujet4">Inscription — Lycée</option>
+                <option data-i18n="sujet5">Inscription — Langues</option>
+                <option data-i18n="sujet6">Inscription — Formation</option>
+                <option data-i18n="sujet7">Rendez-vous</option>
+                <option data-i18n="sujet8">Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><i class="fi fi-rr-comment"></i> <span data-i18n="contact_message">Message</span> *</label>
+              <textarea name="message" required placeholder="Votre message..."></textarea>
+            </div>
+            <button type="submit" class="send-btn">
+              <i class="fi fi-rr-paper-plane"></i> <span data-i18n="contact_envoyer">Envoyer le message</span>
+            </button>
+            <div class="success-msg" id="successMsg">
+              <i class="fi fi-sr-check-circle"></i>
+              <span data-i18n="contact_succes">Message envoyé avec succès ! Nous vous répondrons très rapidement.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <div class="container">
+      <div class="map-embed" style="padding:0;overflow:hidden;">
+     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5755.10808941656!2d-0.6375623410569771!3d35.20810746401201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7f012439e40fff%3A0xaf2005e6259df3d5!2sSmart%20School%20-%20Ecole%20de%20langue!5e0!3m2!1sfr!2sdz!4v1778682037717!5m2!1sfr!2sdz" 
+      width="100%" height="340" style="border:0;border-radius:16px;display:block;" 
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+     </iframe>
+    </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../images/logo.png" alt="A&C Academy" class="logo-img" style="mix-blend-mode:screen;margin-bottom:12px;height:100px;width:auto;max-width:180px;"/>
+          <p data-i18n="footer_desc">Former les esprits de demain avec excellence et passion.</p>
+        </div>
+        <div class="footer-links">
+          <h4 data-i18n="footer_nav">Navigation</h4>
+          <ul>
+            <li><a href="../index.html" data-i18n="nav_accueil">Accueil</a></li>
+            <li><a href="../index.html#niveaux" data-i18n="nav_filieres">Filières</a></li>
+            <li><a href="actualites.html" data-i18n="nav_actualites">Actualités</a></li>
+            <li><a href="inscription.html" data-i18n="nav_inscription">Inscription</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4 data-i18n="nav_contact">Contact</h4>
+          <p><i class="fi fi-rr-phone-call" style="margin-right:8px;"></i>+213 657 10 17 66</p>
+          <p><i class="fi fi-rr-envelope" style="margin-right:8px;"></i>a.c.academy220@gmail.com</p>
+          <p><i class="fi fi-rr-marker" style="margin-right:8px;"></i>Sidi Bel Abbés, Algérie</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><p data-i18n="footer_copy">© 2025 A&C Academy. Tous droits réservés.</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+const t = {
+  fr:{ nav_accueil:'Accueil',nav_apropos:'À propos',nav_filieres:'Filières',nav_actualites:'Actualités',nav_inscription:'Inscription',nav_contact:'Contact',nav_inscrire:"S'inscrire",contact_page_titre:'Contactez-nous',contact_page_desc:'Nous sommes là pour répondre à toutes vos questions',contact_coords:'Nos coordonnées',contact_adresse_label:'Adresse',contact_adresse_val:'Votre adresse complète<br>Sidi Bel Abbés, Algérie',contact_tel_label:'Téléphone',contact_horaire_label:'Horaires',contact_horaire_val:'Dimanche – Jeudi : 8h00 – 17h00<br>Samedi : 9h00 – 12h00<br>Vendredi : Fermé',contact_filieres_label:'Nos filières',contact_filieres_val:'Primaire · CEM · Lycée<br>Langues & Communication · Formation',contact_form_titre:'Envoyer un message',contact_form_desc:'Remplissez le formulaire, nous vous répondrons rapidement.',contact_nom:'Nom complet',contact_tel:'Téléphone',contact_sujet:'Sujet',contact_message:'Message',sujet1:"Demande d'information",sujet2:'Inscription — Primaire',sujet3:'Inscription — CEM',sujet4:'Inscription — Lycée',sujet5:'Inscription — Langues',sujet6:'Inscription — Formation',sujet7:'Rendez-vous',sujet8:'Autre',contact_envoyer:'Envoyer le message',contact_succes:'Message envoyé avec succès ! Nous vous répondrons très rapidement.',map_label:'Google Maps — Intégrez votre localisation ici',footer_desc:'Former les esprits de demain avec excellence et passion.',footer_nav:'Navigation',footer_copy:'© 2025 A&C Academy. Tous droits réservés.' },
+  en:{ nav_accueil:'Home',nav_apropos:'About',nav_filieres:'Programs',nav_actualites:'News',nav_inscription:'Enrollment',nav_contact:'Contact',nav_inscrire:'Enroll Now',contact_page_titre:'Contact Us',contact_page_desc:'We are here to answer all your questions',contact_coords:'Our Contact Details',contact_adresse_label:'Address',contact_adresse_val:'Your full address<br>Sidi Bel Abbés, Algeria',contact_tel_label:'Phone',contact_horaire_label:'Hours',contact_horaire_val:'Sunday – Thursday: 8:00 AM – 5:00 PM<br>Saturday: 9:00 AM – 12:00 PM<br>Friday: Closed',contact_filieres_label:'Our Programs',contact_filieres_val:'Primary · Middle · High School<br>Languages & Communication · Training',contact_form_titre:'Send a Message',contact_form_desc:'Fill out the form and we will get back to you quickly.',contact_nom:'Full Name',contact_tel:'Phone',contact_sujet:'Subject',contact_message:'Message',sujet1:'Information Request',sujet2:'Enrollment — Primary',sujet3:'Enrollment — Middle School',sujet4:'Enrollment — High School',sujet5:'Enrollment — Languages',sujet6:'Enrollment — Training',sujet7:'Appointment',sujet8:'Other',contact_envoyer:'Send Message',contact_succes:'Message sent successfully! We will reply very soon.',map_label:'Google Maps — Embed your location here',footer_desc:"Shaping tomorrow's minds with excellence and passion.",footer_nav:'Navigation',footer_copy:'© 2025 A&C Academy. All rights reserved.' },
+  ar:{ nav_accueil:'الرئيسية',nav_apropos:'من نحن',nav_filieres:'الأقسام',nav_actualites:'الأخبار',nav_inscription:'التسجيل',nav_contact:'اتصل بنا',nav_inscrire:'سجّل الآن',contact_page_titre:'اتصل بنا',contact_page_desc:'نحن هنا للإجابة على جميع أسئلتكم',contact_coords:'معلومات الاتصال',contact_adresse_label:'العنوان',contact_adresse_val:'عنوانك الكامل<br>سيدي بلعباس، الجزائر',contact_tel_label:'الهاتف',contact_horaire_label:'أوقات العمل',contact_horaire_val:'الأحد – الخميس: 8:00 – 17:00<br>السبت: 9:00 – 12:00<br>الجمعة: مغلق',contact_filieres_label:'أقسامنا',contact_filieres_val:'ابتدائي · متوسط · ثانوي<br>لغات وتواصل · تكوين مهني',contact_form_titre:'إرسال رسالة',contact_form_desc:'املأ النموذج وسنرد عليك في أقرب وقت.',contact_nom:'الاسم الكامل',contact_tel:'الهاتف',contact_sujet:'الموضوع',contact_message:'الرسالة',sujet1:'طلب معلومات',sujet2:'تسجيل — ابتدائي',sujet3:'تسجيل — متوسط',sujet4:'تسجيل — ثانوي',sujet5:'تسجيل — لغات',sujet6:'تسجيل — تكوين',sujet7:'موعد',sujet8:'أخرى',contact_envoyer:'إرسال الرسالة',contact_succes:'تم إرسال الرسالة بنجاح! سنرد عليك قريباً جداً.',map_label:'خرائط Google — أضف موقعك هنا',footer_desc:'نبني عقول الغد بتميز وشغف.',footer_nav:'التنقل',footer_copy:'© 2025 أكاديمية A&C. جميع الحقوق محفوظة.' }
+};
+function toggleLangMenu(){document.getElementById('langMenu').classList.toggle('open');}
+document.addEventListener('click',function(e){if(!e.target.closest('.lang-selector'))document.getElementById('langMenu').classList.remove('open');});
+function setLang(lang){
+  localStorage.setItem('lang',lang);
+  document.documentElement.setAttribute('lang',lang);
+  document.documentElement.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+  document.querySelectorAll('.lang-item').forEach((item,i)=>{item.classList.remove('active');if((lang==='fr'&&i===0)||(lang==='en'&&i===1)||(lang==='ar'&&i===2))item.classList.add('active');});
+  const tr=t[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.getAttribute('data-i18n');if(tr[key])el.innerHTML=tr[key];});
+  document.getElementById('langMenu').classList.remove('open');
+}
+const savedLang=localStorage.getItem('lang')||'fr';
+setLang(savedLang);
+  </script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const formData=new FormData();
+      formData.append('nom',this.querySelector('input[type="text"]').value);
+      formData.append('tel',this.querySelector('input[type="tel"]').value);
+      formData.append('email',this.querySelector('input[type="email"]').value);
+      formData.append('sujet',this.querySelector('select').value);
+      formData.append('message',this.querySelector('textarea').value);
+      const btn=this.querySelector('.send-btn');
+      btn.disabled=true;
+      btn.innerHTML='<i class="fi fi-rr-clock"></i> Envoi en cours...';
+      fetch('../send_contact.php',{method:'POST',body:formData})
+      .then(res=>res.json())
+      .then(data=>{
+        btn.disabled=false;
+        btn.innerHTML='<i class="fi fi-rr-paper-plane"></i> Envoyer le message';
+        if(data.success){document.getElementById('successMsg').classList.add('show');this.reset();}
+        else{alert('Erreur : '+data.error);}
+      })
+      .catch(()=>{
+        btn.disabled=false;
+        btn.innerHTML='<i class="fi fi-rr-paper-plane"></i> Envoyer le message';
+        alert('Erreur de connexion.');
+      });
+    });
+  </script>
+</body>
+</html>

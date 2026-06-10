@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inscription — A&C Academy</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css"/>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css"/>
+  <style>
+    :root {
+      --bg:#f5efe6; --bg-2:#ebe2d3;
+      --ink:#2b1d13; --ink-soft:#5a4638; --muted:#8b7866; --line:#d9cbb6;
+      --primary:#c97b4a; --primary-light:#e8a178; --primary-deep:#8c4a24;
+      --blue-light:rgba(201,123,74,.10);
+      --green:#10b981; --red:#ef4444;
+      --shadow-lg:0 10px 40px rgba(43,29,19,.12);
+    }
+    .insc-section { background:var(--bg-2); padding:60px 24px 80px; position:relative; }
+    .insc-section::before { content:''; position:fixed; top:0; left:0; right:0; bottom:0; background:radial-gradient(ellipse 60% 40% at 20% 0%,rgba(201,123,74,.06) 0%,transparent 60%); pointer-events:none; z-index:0; }
+    .wrap { max-width:860px; margin:0 auto; position:relative; z-index:1; }
+    .header { text-align:center; margin-bottom:40px; animation:up .6s ease both; }
+    .school-badge { display:inline-flex; align-items:center; gap:10px; background:var(--ink); color:var(--bg); border-radius:50px; padding:8px 20px 8px 12px; font-size:.8rem; font-weight:600; letter-spacing:.5px; margin-bottom:16px; }
+    .school-badge .dot { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--primary-deep)); display:flex; align-items:center; justify-content:center; }
+    .school-badge .dot i { font-size:1rem; color:white; }
+    .header h1 { font-family:'Fraunces',serif; font-size:2.4rem; font-weight:300; color:var(--ink); line-height:1.1; }
+    .header h1 span { color:var(--primary); font-style:italic; }
+    .header p { color:var(--muted); margin-top:8px; font-size:.93rem; }
+    .profil-section { margin-bottom:32px; animation:up .6s .1s ease both; opacity:0; animation-fill-mode:forwards; }
+    .profil-label { font-family:'DM Sans',sans-serif; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+    .profil-label::after { content:''; flex:1; height:1px; background:var(--line); }
+    .profil-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:500px; margin:0 auto; }
+    .profil-card { background:var(--bg); border:2px solid var(--line); border-radius:20px; padding:36px 24px; text-align:center; cursor:pointer; transition:all .3s; position:relative; overflow:hidden; }
+    .profil-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--blue-light),transparent); opacity:0; transition:opacity .3s; }
+    .profil-card:hover { border-color:var(--primary); transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+    .profil-card:hover::before { opacity:1; }
+    .profil-card.selected { border-color:var(--primary); background:rgba(201,123,74,.08); box-shadow:var(--shadow-lg); }
+    .profil-card.selected .profil-check { opacity:1; transform:scale(1); }
+    .profil-icon { width:72px; height:72px; border-radius:20px; background:rgba(201,123,74,.10); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; transition:all .3s; }
+    .profil-card:hover .profil-icon,.profil-card.selected .profil-icon { background:var(--ink); }
+    .profil-icon i { font-size:2rem; color:var(--ink); transition:color .3s; }
+    .profil-card:hover .profil-icon i,.profil-card.selected .profil-icon i { color:var(--bg); }
+    .profil-name { font-family:'Fraunces',serif; font-size:1.2rem; font-weight:400; color:var(--ink); margin-bottom:6px; position:relative; z-index:1; }
+    .profil-desc { font-size:.78rem; color:var(--muted); position:relative; z-index:1; }
+    .profil-check { position:absolute; top:12px; right:12px; width:22px; height:22px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; opacity:0; transform:scale(.5); transition:all .2s; z-index:1; }
+    .type-section { margin-bottom:24px; }
+    .type-label { font-family:'DM Sans',sans-serif; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+    .type-label::after { content:''; flex:1; height:1px; background:var(--line); }
+    .type-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+    @media(max-width:600px){ .type-grid{ grid-template-columns:repeat(3,1fr); } }
+    @media(max-width:380px){ .type-grid{ grid-template-columns:repeat(2,1fr); } }
+    .type-card { background:var(--bg); border:2px solid var(--line); border-radius:14px; padding:16px 10px; text-align:center; cursor:pointer; transition:all .25s; position:relative; overflow:hidden; }
+    .type-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--blue-light),transparent); opacity:0; transition:opacity .25s; }
+    .type-card:hover { border-color:var(--primary); transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+    .type-card:hover::before { opacity:1; }
+    .type-card.selected { border-color:var(--primary); background:rgba(201,123,74,.08); box-shadow:var(--shadow-lg); }
+    .type-card.selected .type-check { opacity:1; transform:scale(1); }
+    .type-icon { margin-bottom:8px; position:relative; z-index:1; display:flex; align-items:center; justify-content:center; height:40px; }
+    .type-icon i { font-size:1.8rem; color:var(--ink); }
+    .type-name { font-family:'Fraunces',serif; font-size:.8rem; font-weight:400; color:var(--ink); position:relative; z-index:1; }
+    .type-sub { font-size:.67rem; color:var(--muted); margin-top:2px; position:relative; z-index:1; }
+    .type-check { position:absolute; top:7px; right:7px; width:18px; height:18px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; color:#fff; font-size:10px; opacity:0; transform:scale(.5); transition:all .2s; z-index:1; }
+    .sub-type-card { background:var(--bg); border:2px solid var(--line); border-radius:14px; padding:16px 10px; text-align:center; cursor:pointer; transition:all .25s; position:relative; overflow:hidden; }
+    .sub-type-card:hover { border-color:var(--primary); transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+    .sub-type-card.selected { border-color:var(--primary); background:rgba(201,123,74,.08); }
+    .sub-type-card.selected .sub-type-check { opacity:1; transform:scale(1); }
+    .sub-type-check { position:absolute; top:7px; right:7px; width:18px; height:18px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; color:#fff; font-size:10px; opacity:0; transform:scale(.5); transition:all .2s; }
+    .sub-type-icon { margin-bottom:8px; display:flex; align-items:center; justify-content:center; height:40px; }
+    .sub-type-icon i { font-size:1.8rem; color:var(--ink); }
+    .sub-type-name { font-family:'Fraunces',serif; font-size:.82rem; font-weight:400; color:var(--ink); }
+    .sub-type-sub { font-size:.67rem; color:var(--muted); margin-top:2px; }
+    @media(max-width:600px){ #subTypeGrid{ grid-template-columns:repeat(3,1fr) !important; } }
+    @media(max-width:380px){ #subTypeGrid{ grid-template-columns:repeat(2,1fr) !important; } }
+    .form-card { background:var(--bg); border-radius:20px; box-shadow:var(--shadow-lg); overflow:hidden; display:none; border:1px solid var(--line); }
+    .form-card.visible { display:block !important; }
+    .form-header { background:var(--ink); padding:20px 32px; display:flex; align-items:center; justify-content:space-between; position:relative; overflow:hidden; }
+    .form-header::before { content:''; position:absolute; top:-80px; right:-80px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,rgba(201,123,74,0.3),transparent 70%); }
+    .form-header-left h2 { font-family:'Fraunces',serif; color:var(--bg); font-size:1.1rem; font-weight:400; position:relative; z-index:1; }
+    .form-header-left p { font-size:.75rem; color:rgba(245,239,230,.5); margin-top:2px; position:relative; z-index:1; }
+    .form-header-badge { background:rgba(245,239,230,.12); border:1px solid rgba(245,239,230,.25); color:var(--bg); border-radius:50px; padding:6px 16px; font-size:.75rem; font-family:'DM Sans',sans-serif; font-weight:600; letter-spacing:.5px; position:relative; z-index:1; }
+    .prog-bar { height:3px; background:var(--line); }
+    .prog-fill { height:100%; background:linear-gradient(90deg,var(--primary),var(--primary-light)); width:100%; }
+    .form-inner { padding:32px; }
+    @media(max-width:540px){ .form-inner{ padding:20px 16px; } }
+    .section-block { margin-bottom:32px; padding-bottom:28px; border-bottom:1px solid var(--line); }
+    .section-block:last-of-type { border-bottom:none; margin-bottom:0; }
+    .section-title { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+    .sec-num { width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--bg); font-family:'Fraunces',serif; font-size:.75rem; font-weight:500; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .sec-label { font-family:'Fraunces',serif; font-size:.9rem; font-weight:400; color:var(--ink); text-transform:uppercase; letter-spacing:.5px; }
+    .sec-line { flex:1; height:1px; background:var(--line); }
+    .row { display:grid; gap:14px; margin-bottom:14px; }
+    .col2 { grid-template-columns:1fr 1fr; }
+    .col3 { grid-template-columns:1fr 1fr 1fr; }
+    @media(max-width:640px){ .col2,.col3{ grid-template-columns:1fr 1fr; } }
+    @media(max-width:400px){ .col2,.col3{ grid-template-columns:1fr; } }
+    .field { display:flex; flex-direction:column; gap:5px; }
+    label.lbl { font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.6px; color:var(--ink); display:flex; align-items:center; gap:6px; }
+    label.lbl i { color:var(--primary); font-size:.85rem; }
+    label.lbl .req { color:var(--primary); margin-left:2px; }
+    .form-inner input,.form-inner select,.form-inner textarea { font-family:'Nunito',sans-serif; font-size:.9rem; color:var(--ink); background:var(--bg-2); border:1.5px solid var(--line); border-radius:10px; padding:10px 13px; outline:none; width:100%; transition:border-color .2s,box-shadow .2s,background .2s; }
+    .form-inner input:focus,.form-inner select:focus,.form-inner textarea:focus { border-color:var(--primary); background:var(--bg); box-shadow:0 0 0 3px rgba(201,123,74,.09); }
+    .form-inner select { appearance:none; cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b7866' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 13px center; padding-right:34px; }
+    .form-inner textarea { resize:vertical; min-height:70px; }
+    .field.bad input,.field.bad select,.field.bad textarea { border-color:var(--red); }
+    .err-msg { font-size:.72rem; color:var(--red); display:none; }
+    .field.bad .err-msg { display:block; }
+    .photo-zone { display:flex; align-items:center; gap:14px; border:2px dashed var(--line); border-radius:12px; padding:14px; cursor:pointer; transition:all .2s; }
+    .photo-zone:hover { border-color:var(--primary); background:rgba(201,123,74,.06); }
+    .photo-thumb { width:58px; height:58px; border-radius:50%; background:rgba(201,123,74,.10); border:2px solid var(--line); display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; }
+    .photo-thumb i { font-size:1.5rem; color:var(--muted); }
+    .photo-thumb img { width:100%; height:100%; object-fit:cover; }
+    .photo-info p { font-size:.85rem; font-weight:600; color:var(--ink); }
+    .photo-info span { font-size:.73rem; color:var(--muted); }
+    .cv-zone { display:flex; align-items:center; gap:14px; border:2px dashed var(--line); border-radius:12px; padding:14px; cursor:pointer; transition:all .2s; }
+    .cv-zone:hover { border-color:var(--primary); background:rgba(201,123,74,.06); }
+    .cv-icon { width:48px; height:48px; border-radius:12px; background:rgba(201,123,74,.10); border:2px solid var(--line); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .cv-icon i { font-size:1.4rem; color:var(--primary); }
+    .cv-info p { font-size:.85rem; font-weight:600; color:var(--ink); }
+    .cv-info span { font-size:.73rem; color:var(--muted); }
+    .tag-list,.pill-list { display:flex; flex-wrap:wrap; gap:7px; margin-top:4px; }
+    .tag,.pill { display:flex; align-items:center; gap:5px; padding:7px 13px; border:1.5px solid var(--line); border-radius:50px; font-size:.8rem; cursor:pointer; transition:all .2s; background:var(--bg); font-family:'Nunito',sans-serif; user-select:none; color:var(--ink); }
+    .tag:hover,.pill:hover { border-color:var(--primary); }
+    .tag:has(input:checked) { border-color:var(--primary); background:rgba(201,123,74,.10); color:var(--primary-deep); font-weight:600; }
+    .pill:has(input:checked) { border-color:var(--primary); background:var(--ink); color:var(--bg); font-weight:600; }
+    .tag input,.pill input { display:none; }
+    .sub-options { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .sub-opt { padding:8px 14px; border:1.5px solid var(--line); border-radius:50px; font-size:.82rem; cursor:pointer; transition:all .2s; background:var(--bg); font-family:'Nunito',sans-serif; user-select:none; color:var(--ink); }
+    .sub-opt:hover { border-color:var(--primary); }
+    .sub-opt.selected { border-color:var(--primary); background:rgba(201,123,74,.10); color:var(--primary-deep); font-weight:600; }
+    .info-box-blue { background:rgba(201,123,74,.08); border:1px solid var(--line); border-radius:10px; padding:13px 16px; margin-bottom:14px; font-size:.83rem; color:var(--ink); line-height:1.6; display:flex; align-items:center; gap:8px; }
+    .info-box-blue i { font-size:1rem; flex-shrink:0; color:var(--primary); }
+    .dyn { display:none; }
+    .dyn.show { display:block; }
+    .niveau-detail { margin-top:10px; padding:14px; background:var(--bg); border:1.5px solid var(--primary); border-radius:12px; }
+    .niveau-detail-label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--primary); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+    .niveau-detail-tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .niveau-detail-tag { display:flex; align-items:center; gap:5px; padding:7px 13px; border:1.5px solid var(--line); border-radius:50px; font-size:.8rem; cursor:pointer; transition:all .2s; background:var(--bg-2); font-family:'Nunito',sans-serif; user-select:none; color:var(--ink); }
+    .niveau-detail-tag:hover { border-color:var(--primary); background:rgba(201,123,74,.08); }
+    .niveau-detail-tag.active { border-color:var(--primary); background:var(--ink); color:var(--bg); font-weight:600; }
+    .decl { background:rgba(201,123,74,.07); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .decl-check { display:flex; align-items:flex-start; gap:10px; }
+    .decl-check input { width:16px; height:16px; accent-color:var(--primary); flex-shrink:0; margin-top:3px; cursor:pointer; }
+    .decl-check label { font-size:.83rem; color:var(--ink); cursor:pointer; line-height:1.5; }
+    .submit-row { display:flex; align-items:center; justify-content:space-between; padding-top:24px; margin-top:4px; gap:14px; flex-wrap:wrap; }
+    .submit-info { font-size:.78rem; color:var(--muted); line-height:1.5; flex:1; display:flex; align-items:flex-start; gap:8px; }
+    .submit-info i { font-size:1rem; color:var(--primary); flex-shrink:0; margin-top:1px; }
+    .btn-submit { padding:14px 36px; border-radius:999px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:.92rem; font-weight:600; background:var(--ink); color:var(--bg); box-shadow:0 4px 14px rgba(43,29,19,.25); transition:all .25s; white-space:nowrap; display:flex; align-items:center; gap:8px; }
+    .btn-submit:hover { background:var(--primary-deep); transform:translateY(-2px); }
+    .btn-submit:disabled { opacity:0.7; cursor:not-allowed; transform:none; }
+    .success { text-align:center; padding:56px 40px; display:none; }
+    .success.show { display:block; animation:up .6s ease both; }
+    .s-icon { width:84px; height:84px; border-radius:50%; margin:0 auto 18px; background:linear-gradient(135deg,rgba(201,123,74,.2),rgba(140,74,36,.2)); display:flex; align-items:center; justify-content:center; }
+    .s-icon i { font-size:2.5rem; color:var(--primary-deep); }
+    .success h2 { font-family:'Fraunces',serif; font-size:1.9rem; color:var(--ink); margin-bottom:8px; font-weight:300; }
+    .success p { color:var(--muted); font-size:.92rem; line-height:1.7; }
+    .ref-box { display:inline-block; margin-top:18px; background:var(--ink); color:var(--bg); border-radius:10px; padding:11px 28px; font-family:'Fraunces',serif; font-size:1.1rem; letter-spacing:3px; }
+    @keyframes up { from{opacity:0;transform:translateY(18px);} to{opacity:1;transform:translateY(0);} }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo"><img src="../images/logo.png" alt="A&C Academy" class="logo-img"/></div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../index.html#apropos">A propos</a></li>
+        <li><a href="../index.html#niveaux">Filieres</a></li>
+        <li><a href="actualites.html">Actualites</a></li>
+        <li><a href="inscription.html" class="active">Inscription</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="inscription.html" class="btn-nav">S'inscrire</a>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Formulaire d'Inscription</h1>
+    <p>Selectionnez votre profil et remplissez votre dossier en ligne</p>
+  </section>
+
+  <section class="insc-section">
+    <div class="wrap">
+
+      <div class="header">
+        <div class="school-badge">
+          <div class="dot"><i class="fi fi-rr-graduation-cap"></i></div>
+          A&amp;C ACADEMY
+        </div>
+        <h1>Formulaire<br>d'<span>Inscription</span></h1>
+        <p>Qui etes-vous ?</p>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="profil-section" id="profilSection">
+        <div class="profil-label">Choisissez votre profil</div>
+        <div class="profil-grid">
+          <div class="profil-card" onclick="selectProfil('etudiant',this)">
+            <div class="profil-check"><i class="fi fi-sr-check"></i></div>
+            <div class="profil-icon"><i class="fi fi-rr-backpack"></i></div>
+            <div class="profil-name">Etudiant</div>
+            <div class="profil-desc">Primaire · CEM · Lycee<br>Langues · Formation</div>
+          </div>
+          <div class="profil-card" onclick="selectProfil('enseignant',this)">
+            <div class="profil-check"><i class="fi fi-sr-check"></i></div>
+            <div class="profil-icon"><i class="fi fi-rr-chalkboard-user"></i></div>
+            <div class="profil-name">Enseignant</div>
+            <div class="profil-desc">Rejoindre l'equipe<br>pedagogique</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="typeSection" style="display:none;">
+        <div class="type-section">
+          <div class="type-label">Quel est votre niveau ?</div>
+          <div class="type-grid">
+            <div class="type-card" onclick="selectType('primaire',this)">
+              <div class="type-check"><i class="fi fi-sr-check"></i></div>
+              <div class="type-icon"><i class="fi fi-rr-backpack"></i></div>
+              <div class="type-name">Primaire</div>
+              <div class="type-sub">1ere - 5eme</div>
+            </div>
+            <div class="type-card" onclick="selectType('cem',this)">
+              <div class="type-check"><i class="fi fi-sr-check"></i></div>
+              <div class="type-icon"><i class="fi fi-rr-book-open-cover"></i></div>
+              <div class="type-name">CEM</div>
+              <div class="type-sub">1ere - 4eme AM</div>
+            </div>
+            <div class="type-card" onclick="selectType('lycee',this)">
+              <div class="type-check"><i class="fi fi-sr-check"></i></div>
+              <div class="type-icon"><i class="fi fi-rr-graduation-cap"></i></div>
+              <div class="type-name">Lycee</div>
+              <div class="type-sub">1ere - Terminale</div>
+            </div>
+            <div class="type-card" onclick="selectType('formation',this)">
+              <div class="type-check"><i class="fi fi-sr-check"></i></div>
+              <div class="type-icon"><i class="fi fi-rr-briefcase"></i></div>
+              <div class="type-name">Formation</div>
+              <div class="type-sub">Metiers et Competences</div>
+            </div>
+            <div class="type-card" onclick="selectType('langue',this)">
+              <div class="type-check"><i class="fi fi-sr-check"></i></div>
+              <div class="type-icon"><i class="fi fi-rr-language"></i></div>
+              <div class="type-name">Langues</div>
+              <div class="type-sub">Fr · Eng · Esp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="subTypeSection" style="display:none;margin-bottom:24px;">
+        <div class="type-section">
+          <div class="type-label" id="subTypeLabel">Choisissez votre formation</div>
+          <div style="display:grid;gap:10px;" id="subTypeGrid"></div>
+        </div>
+      </div>
+      <input type="hidden" id="subTypeValue"/>
+
+      <!-- FORM ETUDIANT -->
+      <div class="form-card" id="formCard">
+        <div class="form-header">
+          <div class="form-header-left">
+            <h2 id="formHeaderTitle">Dossier d'Inscription</h2>
+            <p id="formHeaderSub">Remplissez toutes les informations ci-dessous</p>
+          </div>
+          <div class="form-header-badge" id="typeBadge">Primaire</div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill"></div></div>
+        <div class="form-inner" id="formInner">
+
+          <div class="section-block">
+            <div class="section-title"><div class="sec-num">1</div><div class="sec-label">Informations Personnelles</div><div class="sec-line"></div></div>
+            <div class="row col2">
+              <div class="field" id="f-nom"><label class="lbl"><i class="fi fi-rr-user"></i> Nom <span class="req">*</span></label><input type="text" id="nom" placeholder="Nom de famille"/><span class="err-msg">Requis.</span></div>
+              <div class="field" id="f-prenom"><label class="lbl"><i class="fi fi-rr-user"></i> Prenom <span class="req">*</span></label><input type="text" id="prenom" placeholder="Prenom"/><span class="err-msg">Requis.</span></div>
+            </div>
+            <div class="row col3">
+              <div class="field" id="f-ddn"><label class="lbl"><i class="fi fi-rr-calendar"></i> Date de naissance <span class="req">*</span></label><input type="date" id="ddn"/><span class="err-msg">Requis.</span></div>
+              <div class="field"><label class="lbl"><i class="fi fi-rr-marker"></i> Lieu de naissance</label><input type="text" id="lieu" placeholder="Ville / Commune"/></div>
+              <div class="field" id="f-sexe"><label class="lbl"><i class="fi fi-rr-venus-mars"></i> Sexe <span class="req">*</span></label><select id="sexe"><option value="">-- Choisir --</option><option>Masculin</option><option>Feminin</option></select><span class="err-msg">Requis.</span></div>
+            </div>
+            <div id="contact-direct" style="display:none;">
+              <div class="row col2">
+                <div class="field" id="f-tel-direct"><label class="lbl"><i class="fi fi-rr-phone-call"></i> Telephone <span class="req">*</span></label><input type="tel" id="tel-direct" placeholder="+213 XX XX XX XX"/><span class="err-msg">Requis.</span></div>
+                <div class="field" id="f-email-direct"><label class="lbl"><i class="fi fi-rr-envelope"></i> Email <span class="req">*</span></label><input type="email" id="email-direct" placeholder="exemple@email.com"/><span class="err-msg">Email invalide.</span></div>
+              </div>
+              <div class="field"><label class="lbl"><i class="fi fi-rr-marker"></i> Adresse complete <span class="req">*</span></label><textarea id="adresse-direct"></textarea></div>
+            </div>
+            <div class="row col2">
+              <div class="field">
+                <label class="lbl"><i class="fi fi-rr-camera"></i> Photo d'identite</label>
+                <div class="photo-zone" onclick="document.getElementById('photoIn').click()">
+                  <div class="photo-thumb" id="photoThumb"><i class="fi fi-rr-camera"></i></div>
+                  <div class="photo-info"><p>Ajouter une photo</p><span>JPG/PNG · fond blanc · max 2 Mo</span></div>
+                </div>
+                <input type="file" id="photoIn" accept="image/*" style="display:none" onchange="prevPhoto(this)"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block" id="sec-parent">
+            <div class="section-title"><div class="sec-num">2</div><div class="sec-label">Parent / Tuteur Legal</div><div class="sec-line"></div></div>
+            <div class="row col3">
+              <div class="field" id="f-pnom"><label class="lbl"><i class="fi fi-rr-user"></i> Nom et Prenom <span class="req" id="parentReq">*</span></label><input type="text" id="pnom" placeholder="Nom complet du parent"/><span class="err-msg">Requis.</span></div>
+              <div class="field"><label class="lbl"><i class="fi fi-rr-link"></i> Lien de parente</label><select id="plien"><option value="">-- Lien --</option><option>Pere</option><option>Mere</option><option>Tuteur legal</option><option>Autre</option></select></div>
+              <div class="field" id="f-tel"><label class="lbl"><i class="fi fi-rr-phone-call"></i> Telephone <span class="req">*</span></label><input type="tel" id="tel" placeholder="+213 XX XX XX XX"/><span class="err-msg">Requis.</span></div>
+            </div>
+            <div class="row col2">
+              <div class="field" id="f-email"><label class="lbl"><i class="fi fi-rr-envelope"></i> Email <span class="req">*</span></label><input type="email" id="email" placeholder="exemple@email.com"/><span class="err-msg">Email invalide.</span></div>
+            </div>
+            <div class="field" id="f-adresse"><label class="lbl"><i class="fi fi-rr-marker"></i> Adresse complete <span class="req">*</span></label><textarea id="adresse" placeholder="N rue, quartier, commune..."></textarea><span class="err-msg">Requis.</span></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-title"><div class="sec-num" id="secScolaNum">3</div><div class="sec-label" id="secScolaLabel">Scolarite et Inscription</div><div class="sec-line"></div></div>
+            <div class="row col3">
+              <div class="field" id="f-annee"><label class="lbl"><i class="fi fi-rr-calendar"></i> Annee scolaire <span class="req">*</span></label><input type="text" id="annee" placeholder="Ex : 2025 / 2026"/><span class="err-msg">Requis.</span></div>
+              <div class="field" id="f-niveau"><label class="lbl"><i class="fi fi-rr-book-open-cover"></i> Niveau actuel <span class="req">*</span></label><select id="niveau"><option value="">-- Selectionner --</option></select><span class="err-msg">Requis.</span></div>
+            </div>
+            <div class="dyn" id="d-lycee">
+              <div class="row col2"><div class="field"><label class="lbl"><i class="fi fi-rr-list"></i> Filiere</label><select id="lyc-filiere"><option value="">-- Filiere --</option><option>Sciences experimentales</option><option>Mathematiques</option><option>Technique mathematique</option><option>Lettres et Philosophie</option><option>Langues etrangeres</option><option>Gestion et Economie</option></select></div></div>
+            </div>
+            <div class="dyn" id="d-formation">
+              <div style="margin-bottom:18px;">
+                <label class="lbl" style="margin-bottom:8px;display:flex;align-items:center;gap:6px;"><i class="fi fi-rr-list" style="color:var(--primary);"></i> Formation souhaitee <span class="req">*</span></label>
+                <div class="sub-options" id="formSubOptions"></div>
+                <input type="hidden" id="form-domaine"/>
+              </div>
+              <div class="row col2"><div class="field"><label class="lbl"><i class="fi fi-rr-graduation-cap"></i> Niveau d'etude</label><select id="form-niv"><option value="">-- Niveau --</option><option>Sans diplome</option><option>Primaire</option><option>BEM / Brevet</option><option>Baccalaureat</option><option>Licence</option><option>Master et plus</option></select></div></div>
+              <div class="field" style="margin-bottom:14px;"><label class="lbl"><i class="fi fi-rr-screen"></i> Mode de formation</label><div class="pill-list"><label class="pill"><input type="radio" name="form-mode" value="Presentiel"/> Presentiel</label><label class="pill"><input type="radio" name="form-mode" value="A distance"/> A distance</label><label class="pill"><input type="radio" name="form-mode" value="Hybride"/> Hybride</label></div></div>
+            </div>
+            <div class="dyn" id="d-langue">
+              <div class="info-box-blue"><i class="fi fi-rr-globe"></i> Cours de langues ouverts a tous les ages.</div>
+              <div class="row col2">
+                <div class="field"><label class="lbl"><i class="fi fi-rr-target"></i> Objectif</label><select id="lang-obj"><option value="">-- Objectif --</option><option>Communication generale</option><option>Exam (DELF, IELTS)</option><option>Professionnel</option><option>Etudes a l'etranger</option></select></div>
+                <div class="field"><label class="lbl"><i class="fi fi-rr-users"></i> Format souhaite</label><select id="lang-fmt"><option value="">-- Format --</option><option>Groupe</option><option>Individuel</option><option>En ligne</option></select></div>
+              </div>
+              <div class="field"><label class="lbl"><i class="fi fi-rr-clock"></i> Horaire prefere</label><div class="pill-list"><label class="pill"><input type="radio" name="lang-hr" value="Matin"/> Matin</label><label class="pill"><input type="radio" name="lang-hr" value="Apres-midi"/> Apres-midi</label><label class="pill"><input type="radio" name="lang-hr" value="Soir"/> Soir</label><label class="pill"><input type="radio" name="lang-hr" value="Weekend"/> Weekend</label></div></div>
+            </div>
+          </div>
+
+          <div class="section-block" id="sec-soutien">
+            <div class="section-title"><div class="sec-num" id="secSoutienNum">4</div><div class="sec-label">Cours de Soutien</div><div class="sec-line"></div></div>
+            <div class="info-box-blue"><i class="fi fi-rr-book-open-cover"></i> Indiquez les matieres pour lesquelles vous souhaitez des cours de soutien.</div>
+            <div class="field"><label class="lbl"><i class="fi fi-rr-pencil"></i> Matieres souhaitees</label><textarea id="soutien-libre" placeholder="Ex : Mathematiques, Physique, Arabe, Anglais..." style="min-height:60px;"></textarea></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-title"><div class="sec-num" id="secComplementNum">5</div><div class="sec-label">Informations Complementaires</div><div class="sec-line"></div></div>
+            <div class="field" style="margin-bottom:14px;"><label class="lbl"><i class="fi fi-rr-comment"></i> Remarques / Besoins speciaux</label><textarea id="remarques" placeholder="Indiquez toute information utile..."></textarea></div>
+            <div class="decl">
+              <div class="decl-check"><input type="checkbox" id="chkDecl"/><label for="chkDecl">J'accepte les <strong><a href="conditions.html" target="_blank" style="color:var(--primary);text-decoration:underline;">conditions d'inscription</a></strong> et j'autorise l'etablissement a traiter mes donnees personnelles.</label></div>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <div class="submit-info"><i class="fi fi-rr-shield-check"></i><span>Vos informations sont confidentielles.<br>Un conseiller vous contactera sous 24h.</span></div>
+            <button class="btn-submit" id="btnSubmit" onclick="finalSubmit()"><i class="fi fi-rr-paper-plane"></i> Soumettre le Dossier</button>
+          </div>
+
+        </div>
+        <div class="success" id="successBox">
+          <div class="s-icon"><i class="fi fi-sr-check-circle"></i></div>
+          <h2>Dossier envoye avec succes !</h2>
+          <p>Votre inscription a bien ete enregistree.<br>Un conseiller vous contactera dans les <strong>24 heures</strong>.</p>
+          <div class="ref-box" id="refBox"></div>
+        </div>
+      </div>
+
+      <!-- FORM ENSEIGNANT -->
+      <div class="form-card" id="formEnseignant">
+        <div class="form-header">
+          <div class="form-header-left">
+            <h2>Candidature Enseignant</h2>
+            <p>Rejoignez l'equipe pedagogique de A&amp;C Academy</p>
+          </div>
+          <div class="form-header-badge">Enseignant</div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill"></div></div>
+        <div class="form-inner" id="formEnsInner">
+          <div class="section-block">
+            <div class="section-title"><div class="sec-num">1</div><div class="sec-label">Informations Personnelles</div><div class="sec-line"></div></div>
+            <div class="row col2">
+              <div class="field" id="ef-nom"><label class="lbl"><i class="fi fi-rr-user"></i> Nom <span class="req">*</span></label><input type="text" id="e-nom" placeholder="Nom de famille"/><span class="err-msg">Requis.</span></div>
+              <div class="field" id="ef-prenom"><label class="lbl"><i class="fi fi-rr-user"></i> Prenom <span class="req">*</span></label><input type="text" id="e-prenom" placeholder="Prenom"/><span class="err-msg">Requis.</span></div>
+            </div>
+            <div class="row col2">
+              <div class="field" id="ef-tel"><label class="lbl"><i class="fi fi-rr-phone-call"></i> Telephone <span class="req">*</span></label><input type="tel" id="e-tel" placeholder="05 XX XX XX XX"/><span class="err-msg">Requis.</span></div>
+              <div class="field" id="ef-email"><label class="lbl"><i class="fi fi-rr-envelope"></i> Email <span class="req">*</span></label><input type="email" id="e-email" placeholder="exemple@email.com"/><span class="err-msg">Email invalide.</span></div>
+            </div>
+          </div>
+          <div class="section-block">
+            <div class="section-title"><div class="sec-num">2</div><div class="sec-label">Competences et Enseignement</div><div class="sec-line"></div></div>
+            <div class="row col2">
+              <div class="field" id="ef-specialite"><label class="lbl"><i class="fi fi-rr-book-open-cover"></i> Specialite principale <span class="req">*</span></label><input type="text" id="e-specialite" placeholder="Ex : Mathematiques, Anglais..."/><span class="err-msg">Requis.</span></div>
+              <div class="field"><label class="lbl"><i class="fi fi-rr-star"></i> Niveau d'experience</label><select id="e-experience"><option value="">-- Experience --</option><option>Debutant (0-2 ans)</option><option>Intermediaire (3-5 ans)</option><option>Confirme (6-10 ans)</option><option>Expert (+10 ans)</option></select></div>
+            </div>
+            <div class="field" style="margin-bottom:14px;">
+              <label class="lbl"><i class="fi fi-rr-apps"></i> Niveaux d'enseignement souhaites</label>
+              <div class="tag-list">
+                <label class="tag"><input type="checkbox" name="e-niveau" value="Primaire" onchange="toggleNiveauDetail(this)"/> Primaire</label>
+                <label class="tag"><input type="checkbox" name="e-niveau" value="CEM" onchange="toggleNiveauDetail(this)"/> CEM</label>
+                <label class="tag"><input type="checkbox" name="e-niveau" value="Lycee" onchange="toggleNiveauDetail(this)"/> Lycee</label>
+                <label class="tag"><input type="checkbox" name="e-niveau" value="Langues" onchange="toggleNiveauDetail(this)"/> Langues</label>
+                <label class="tag"><input type="checkbox" name="e-niveau" value="Formation" onchange="toggleNiveauDetail(this)"/> Formation</label>
+              </div>
+              <div id="detail-Langues" style="display:none;" class="niveau-detail">
+                <div class="niveau-detail-label"><i class="fi fi-rr-language"></i> Quelle(s) langue(s) enseignez-vous ?</div>
+                <div class="niveau-detail-tags">
+                  <div class="niveau-detail-tag" onclick="toggleDetailTag(this)">Francais</div>
+                  <div class="niveau-detail-tag" onclick="toggleDetailTag(this)">Anglais</div>
+                  <div class="niveau-detail-tag" onclick="toggleDetailTag(this)">Allemand</div>
+                  <div class="niveau-detail-tag" onclick="toggleDetailTag(this)">Espagnol</div>
+                  <div class="niveau-detail-tag" onclick="toggleDetailTag(this)">Italien</div>
+                  <div class="niveau-detail-tag" onclick="toggleDetailTag(this)">Arabe</div>
+                  <div class="niveau-detail-tag" onclick="toggleDetailTag(this)">Chinois</div>
+                  <div class="niveau-detail-tag" onclick="toggleDetailTag(this)">Turc</div>
+                </div>
+              </div>
+              <div id="detail-Formation" style="display:none;" class="niveau-detail">
+                <div class="niveau-detail-label"><i class="fi fi-rr-briefcase"></i> Quel domaine de formation ?</div>
+                <input type="text" id="e-detail-formation" placeholder="Ex : Informatique, Comptabilite, Design..." style="border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--bg-2);font-size:.9rem;width:100%;outline:none;font-family:'Nunito',sans-serif;"/>
+              </div>
+            </div>
+          </div>
+          <div class="section-block">
+            <div class="section-title"><div class="sec-num">3</div><div class="sec-label">CV et Documents</div><div class="sec-line"></div></div>
+            <div class="info-box-blue"><i class="fi fi-rr-info"></i> Formats acceptes : PDF, DOC, DOCX (max 5 Mo).</div>
+            <div class="field">
+              <label class="lbl"><i class="fi fi-rr-file-pdf"></i> CV</label>
+              <div class="cv-zone" onclick="document.getElementById('e-cvIn').click()">
+                <div class="cv-icon"><i class="fi fi-rr-file-pdf" id="e-cvIcon"></i></div>
+                <div class="cv-info"><p id="e-cvText">Importer votre CV</p><span>PDF, DOC, DOCX · max 5 Mo</span></div>
+              </div>
+              <input type="file" id="e-cvIn" accept=".pdf,.doc,.docx" style="display:none" onchange="prevCV(this)"/>
+            </div>
+          </div>
+          <div class="section-block">
+            <div class="section-title"><div class="sec-num">4</div><div class="sec-label">Pourquoi notre academie ?</div><div class="sec-line"></div></div>
+            <div class="field" style="margin-bottom:14px;">
+              <label class="lbl"><i class="fi fi-rr-comment"></i> Parlez-nous de vous <span class="req">*</span></label>
+              <textarea id="e-motivation" style="min-height:140px;" placeholder="Pourquoi avez-vous choisi A&C Academy ?..."></textarea>
+            </div>
+          </div>
+          <div class="submit-row">
+            <div class="submit-info"><i class="fi fi-rr-shield-check"></i><span>Votre candidature sera examinee sous <strong>48h</strong>.<br>Nous vous contacterons par email ou telephone.</span></div>
+            <button class="btn-submit" id="btnEnsSubmit" onclick="submitEnseignant()"><i class="fi fi-rr-paper-plane"></i> Envoyer la Candidature</button>
+          </div>
+        </div>
+        <div class="success" id="successEns">
+          <div class="s-icon"><i class="fi fi-sr-check-circle"></i></div>
+          <h2>Candidature envoyee !</h2>
+          <p>Votre dossier a ete transmis a notre equipe.<br>Nous vous contacterons dans les <strong>48 heures</strong>.</p>
+          <div class="ref-box" id="refEns"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../images/logo.png" alt="A&C Academy" class="logo-img" style="mix-blend-mode:screen;margin-bottom:12px;height:100px;width:auto;max-width:180px;"/>
+          <p>Former les esprits de demain avec excellence et passion.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../index.html#niveaux">Filieres</a></li>
+            <li><a href="actualites.html">Actualites</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p><i class="fi fi-rr-phone-call" style="margin-right:8px;"></i>+213 657 10 17 66</p>
+          <p><i class="fi fi-rr-envelope" style="margin-right:8px;"></i>a.c.academy220@gmail.com</p>
+          <p><i class="fi fi-rr-marker" style="margin-right:8px;"></i>Sidi Bel Abbes, Algerie</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>2025 A&C Academy. Tous droits reserves.</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+const CONFIG = {
+  primaire:  { title:'Eleve Primaire',            sub:'1ere a 5eme annee primaire',  badge:'Primaire',      secLabel:'Scolarite - Primaire',      niveaux:['1ere Annee Primaire','2eme Annee Primaire','3eme Annee Primaire','4eme Annee Primaire','5eme Annee Primaire'], dynBlocks:[], showSoutien:true,  parentRequired:true,  directContact:false },
+  cem:       { title:'Eleve CEM',                 sub:'1ere a 4eme annee moyenne',   badge:'CEM',           secLabel:'Scolarite - CEM',           niveaux:['1ere AM','2eme AM','3eme AM','4eme AM'], dynBlocks:[], showSoutien:true, parentRequired:true, directContact:false },
+  lycee:     { title:'Lyceen(ne)',                sub:'1ere annee a Terminale',      badge:'Lycee',         secLabel:'Scolarite - Lycee',         niveaux:['1ere Annee Secondaire','2eme Annee Secondaire','Terminale'], dynBlocks:['d-lycee'], showSoutien:true, parentRequired:true, directContact:false },
+  formation: { title:'Formation Professionnelle', sub:'Metiers et Competences',      badge:'Formation Pro', secLabel:'Formation Professionnelle', niveaux:['Debutant','Intermediaire','Avance'], dynBlocks:['d-formation'], showSoutien:false, parentRequired:false, directContact:true },
+  langue:    { title:'Cours de Langues',          sub:'Toutes langues, tous ages',   badge:'Langues',       secLabel:'Cours de Langues',          niveaux:['A1 - Debutant','A2 - Elementaire','B1 - Intermediaire','B2 - Interm. sup.','C1 - Avance','C2 - Maitrise'], dynBlocks:['d-langue'], showSoutien:false, parentRequired:false, directContact:true }
+};
+
+var FORMATION_SUBS = {
+  'Informatique':['Developpement Web','Full Stack','Python','Java','Bases de Donnees','Reseaux et Systemes','Cybersecurite','IA et Machine Learning','Montage Video','Bureautique'],
+  'Gestion et Finance':['Comptabilite Generale','Comptabilite Analytique','Gestion des Entreprises','Fiscalite','Paie et RH','Finance','Logiciel Comptable (Sage)'],
+  'Commerce':['Techniques de Vente','Marketing Digital','Community Management','Commerce International','Secretariat','Logistique et Achats'],
+  'Design et Arts':['Graphisme','Design Interieur','Infographie','Couture et Stylisme','Broderie et Artisanat'],
+  'Technique':['Electricite du Batiment','Electronique Industrielle','Plomberie','Climatisation','Soudure','AutoCAD'],
+  'Cuisine et Hotellerie':['Cuisine Algerienne et Orientale','Patisserie et Boulangerie','Traiteur et Buffet','Tourisme et Hotellerie'],
+  'Beaute et Sante':['Coiffure et Esthetique','Maquillage','Soins de la Peau','Onglerie','Aide-soignant et Paramedical']
+};
+
+let currentType = null;
+
+function scrollTo(el) {
+  setTimeout(() => { const y = el.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({top:y,behavior:'smooth'}); }, 100);
+}
+
+function selectProfil(profil, el) {
+  document.querySelectorAll('.profil-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('typeSection').style.display = 'none';
+  document.getElementById('subTypeSection').style.display = 'none';
+  document.getElementById('formCard').classList.remove('visible');
+  document.getElementById('formEnseignant').classList.remove('visible');
+  if(profil === 'etudiant') {
+    document.getElementById('typeSection').style.display = 'block';
+    scrollTo(document.getElementById('typeSection'));
+  } else {
+    document.getElementById('formEnseignant').classList.add('visible');
+    scrollTo(document.getElementById('formEnseignant'));
+  }
+}
+
+function selectType(type, el) {
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  currentType = type;
+  document.getElementById('formCard').classList.remove('visible');
+  document.getElementById('subTypeSection').style.display = 'none';
+  if(type === 'formation' || type === 'langue') { showSubTypes(type); return; }
+  loadForm(type);
+}
+
+function showSubTypes(type) {
+  const subSection = document.getElementById('subTypeSection');
+  const subGrid = document.getElementById('subTypeGrid');
+  const subLabel = document.getElementById('subTypeLabel');
+  const subTypes = {
+    formation:{ label:'Choisissez votre formation', cols:4, items:[
+      {key:'Informatique',icon:'fi-rr-computer',name:'Informatique',sub:'Dev, Reseaux, IA'},
+      {key:'Gestion et Finance',icon:'fi-rr-chart-histogram',name:'Gestion',sub:'Comptabilite, RH'},
+      {key:'Commerce',icon:'fi-rr-shop',name:'Commerce',sub:'Vente, Marketing'},
+      {key:'Design et Arts',icon:'fi-rr-pen-clip',name:'Design et Arts',sub:'Graphisme, Mode'},
+      {key:'Technique',icon:'fi-rr-settings',name:'Technique',sub:'Electricite, AutoCAD'},
+      {key:'Cuisine et Hotellerie',icon:'fi-rr-restaurant',name:'Cuisine',sub:'Patisserie, Tourisme'},
+      {key:'Beaute et Sante',icon:'fi-rr-spa',name:'Beaute et Sante',sub:'Coiffure, Esthetique'},
+    ]},
+    langue:{ label:'Choisissez votre langue', cols:4, items:[
+      {key:'Francais',icon:'fi-rr-language',name:'Francais',sub:'DELF, Communication'},
+      {key:'Anglais',icon:'fi-rr-globe',name:'Anglais',sub:'IELTS, TOEFL'},
+      {key:'Allemand',icon:'fi-rr-language',name:'Allemand',sub:'A1 - C2'},
+      {key:'Espagnol',icon:'fi-rr-language',name:'Espagnol',sub:'A1 - C2'},
+      {key:'Italien',icon:'fi-rr-language',name:'Italien',sub:'A1 - C2'},
+      {key:'Arabe classique',icon:'fi-rr-book-open-cover',name:'Arabe',sub:'Classique, Qoran'},
+      {key:'Chinois',icon:'fi-rr-language',name:'Chinois',sub:'HSK'},
+      {key:'Turc',icon:'fi-rr-language',name:'Turc',sub:'A1 - C2'},
+    ]}
+  };
+  const data = subTypes[type];
+  subLabel.textContent = data.label;
+  subGrid.style.gridTemplateColumns = 'repeat('+data.cols+', 1fr)';
+  subGrid.innerHTML = data.items.map(item =>
+    '<div class="sub-type-card" onclick="selectSubType(\''+item.key+'\', this)">'+
+    '<div class="sub-type-check"><i class="fi fi-sr-check"></i></div>'+
+    '<div class="sub-type-icon"><i class="fi '+item.icon+'"></i></div>'+
+    '<div class="sub-type-name">'+item.name+'</div>'+
+    '<div class="sub-type-sub">'+item.sub+'</div></div>'
+  ).join('');
+  subSection.style.display = 'block';
+  scrollTo(subSection);
+}
+
+function selectSubType(key, el) {
+  document.querySelectorAll('.sub-type-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('subTypeValue').value = key;
+  if(currentType === 'formation') {
+    CONFIG.formation.secLabel = 'Formation - ' + key;
+    var subs = FORMATION_SUBS[key] || [];
+    var container = document.getElementById('formSubOptions');
+    if(container) container.innerHTML = subs.map(function(s){ return '<div class="sub-opt" onclick="selectSubOpt(this,\''+s.replace(/'/g,"\\'")+'\')">' + s + '</div>'; }).join('');
+    document.getElementById('form-domaine').value = '';
+  } else if(currentType === 'langue') {
+    CONFIG.langue.secLabel = 'Langue - ' + key;
+  }
+  setTimeout(() => loadForm(currentType), 300);
+}
+
+function selectSubOpt(el, val) {
+  document.querySelectorAll('.sub-opt').forEach(function(o){o.classList.remove('selected');});
+  el.classList.add('selected');
+  document.getElementById('form-domaine').value = val;
+}
+
+function loadForm(type) {
+  const cfg = CONFIG[type];
+  document.getElementById('formHeaderTitle').textContent = cfg.title;
+  document.getElementById('formHeaderSub').textContent = cfg.sub;
+  document.getElementById('typeBadge').textContent = cfg.badge;
+  const sel = document.getElementById('niveau');
+  sel.innerHTML = '<option value="">-- Selectionner --</option>' + cfg.niveaux.map(n => '<option>'+n+'</option>').join('');
+  document.querySelectorAll('.dyn').forEach(d => d.classList.remove('show'));
+  cfg.dynBlocks.forEach(id => { const e = document.getElementById(id); if(e) e.classList.add('show'); });
+  document.getElementById('sec-parent').style.display = cfg.parentRequired ? '' : 'none';
+  document.getElementById('parentReq').style.display = cfg.parentRequired ? 'inline' : 'none';
+  document.getElementById('contact-direct').style.display = cfg.directContact ? '' : 'none';
+  document.getElementById('sec-soutien').style.display = cfg.showSoutien ? '' : 'none';
+  document.getElementById('secScolaLabel').textContent = cfg.secLabel;
+  var n = 2;
+  if(cfg.parentRequired) { n++; }
+  document.getElementById('secScolaNum').textContent = n;
+  if(cfg.showSoutien) {
+    document.getElementById('secSoutienNum').textContent = n + 1;
+    document.getElementById('secComplementNum').textContent = n + 2;
+  } else {
+    document.getElementById('secComplementNum').textContent = n + 1;
+  }
+  document.getElementById('formCard').classList.add('visible');
+  scrollTo(document.getElementById('formCard'));
+}
+
+function toggleNiveauDetail(checkbox) {
+  var detail = document.getElementById('detail-' + checkbox.value);
+  if(detail) {
+    detail.style.display = checkbox.checked ? 'block' : 'none';
+    if(!checkbox.checked) {
+      detail.querySelectorAll('.niveau-detail-tag').forEach(function(t){ t.classList.remove('active'); });
+      var inp = detail.querySelector('input[type="text"]');
+      if(inp) inp.value = '';
+    }
+  }
+}
+
+function toggleDetailTag(el) { el.classList.toggle('active'); }
+
+function finalSubmit() {
+  var ok = true;
+  var cfg = CONFIG[currentType];
+  [{id:'nom',fid:'f-nom'},{id:'prenom',fid:'f-prenom'},{id:'ddn',fid:'f-ddn'},
+   {id:'sexe',fid:'f-sexe'},{id:'annee',fid:'f-annee'},{id:'niveau',fid:'f-niveau'}
+  ].forEach(function(r){
+    var el=document.getElementById(r.id); var fi=document.getElementById(r.fid);
+    if(el&&fi){ var fail=!el.value.trim(); fi.classList.toggle('bad',fail); if(fail) ok=false; }
+  });
+  if(cfg.parentRequired) {
+    var pnom=document.getElementById('pnom'); var fpnom=document.getElementById('f-pnom');
+    if(pnom&&fpnom){ var fp=!pnom.value.trim(); fpnom.classList.toggle('bad',fp); if(fp) ok=false; }
+    var telEl=document.getElementById('tel'); var telFi=document.getElementById('f-tel');
+    if(telEl&&telFi){ var ft=!telEl.value.trim(); telFi.classList.toggle('bad',ft); if(ft) ok=false; }
+    var emailEl=document.getElementById('email'); var emailFi=document.getElementById('f-email');
+    if(emailEl&&emailFi){ var fe=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value); emailFi.classList.toggle('bad',fe); if(fe) ok=false; }
+    var adrEl=document.getElementById('adresse'); var adrFi=document.getElementById('f-adresse');
+    if(adrEl&&adrFi){ var fa=!adrEl.value.trim(); adrFi.classList.toggle('bad',fa); if(fa) ok=false; }
+  }
+  if(cfg.directContact) {
+    var tdEl=document.getElementById('tel-direct'); var tdFi=document.getElementById('f-tel-direct');
+    if(tdEl&&tdFi){ var ftd=!tdEl.value.trim(); tdFi.classList.toggle('bad',ftd); if(ftd) ok=false; }
+    var edEl=document.getElementById('email-direct'); var edFi=document.getElementById('f-email-direct');
+    if(edEl&&edFi){ var fed=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(edEl.value); edFi.classList.toggle('bad',fed); if(fed) ok=false; }
+  }
+  if(!ok){ scrollTo(document.getElementById('f-nom')); return; }
+  if(!document.getElementById('chkDecl').checked){ alert("Veuillez accepter les conditions d'inscription."); return; }
+  var soutienLibre = document.getElementById('soutien-libre') ? document.getElementById('soutien-libre').value : '';
+  var ref = cfg.badge.slice(0,3).toUpperCase()+'-'+new Date().getFullYear()+'-'+Math.random().toString(36).substr(2,6).toUpperCase();
+  var nom = document.getElementById('nom').value+' '+document.getElementById('prenom').value;
+  var niv = document.getElementById('niveau').value;
+  var subVal = document.getElementById('subTypeValue').value;
+  var profil = cfg.title+(subVal?' - '+subVal:'');
+  var telVal = cfg.parentRequired ? (document.getElementById('tel')?document.getElementById('tel').value:'') : (document.getElementById('tel-direct')?document.getElementById('tel-direct').value:'');
+  var emailVal = cfg.parentRequired ? (document.getElementById('email')?document.getElementById('email').value:'') : (document.getElementById('email-direct')?document.getElementById('email-direct').value:'');
+  var adresseVal = cfg.parentRequired ? (document.getElementById('adresse')?document.getElementById('adresse').value:'') : (document.getElementById('adresse-direct')?document.getElementById('adresse-direct').value:'');
+  var btn = document.getElementById('btnSubmit');
+  btn.disabled=true; btn.innerHTML='<i class="fi fi-rr-clock"></i> Envoi en cours...';
+  var formData = new FormData();
+  formData.append('nom', document.getElementById('nom').value);
+  formData.append('prenom', document.getElementById('prenom').value);
+  formData.append('tel', telVal);
+  formData.append('email', emailVal);
+  formData.append('adresse', adresseVal);
+  formData.append('profil', profil);
+  formData.append('niveau', niv);
+  formData.append('pnom', document.getElementById('pnom') ? document.getElementById('pnom').value : '');
+  formData.append('ptel', '');
+  formData.append('remarques', document.getElementById('remarques').value);
+  formData.append('soutien', soutienLibre);
+  formData.append('ddn', document.getElementById('ddn')?.value || '');
+  formData.append('lieu', document.getElementById('lieu')?.value || '');
+  formData.append('sexe', document.getElementById('sexe')?.value || '');
+  formData.append('filiere', document.getElementById('lyc-filiere')?.value || '');
+  formData.append('domaine', document.getElementById('form-domaine')?.value || '');
+  formData.append('mode_formation', document.querySelector('[name="form-mode"]:checked')?.value || '');
+  formData.append('objectif', document.getElementById('lang-obj')?.value || '');
+  formData.append('format', document.getElementById('lang-fmt')?.value || '');
+  formData.append('horaire', document.querySelector('[name="lang-hr"]:checked')?.value || '');
+  formData.append('plien', document.getElementById('plien')?.value || '');
+  fetch('../send_mail.php',{method:'POST',body:formData})
+  .then(function(res){return res.json();})
+  .then(function(data){
+    btn.disabled=false; btn.innerHTML='<i class="fi fi-rr-paper-plane"></i> Soumettre le Dossier';
+    if(data.success){
+      sessionStorage.setItem('inscriptionRef',ref);
+      sessionStorage.setItem('inscriptionNom',nom);
+      sessionStorage.setItem('inscriptionNiv',niv);
+      sessionStorage.setItem('inscriptionProfil',profil);
+      sessionStorage.setItem('inscriptionMatieres',soutienLibre||'Aucune');
+      window.location.href='succes.html';
+    } else { alert('Erreur envoi email : '+data.error); }
+  })
+  .catch(function(){ btn.disabled=false; btn.innerHTML='<i class="fi fi-rr-paper-plane"></i> Soumettre le Dossier'; alert('Erreur de connexion.'); });
+}
+
+function submitEnseignant() {
+  var nom=document.getElementById('e-nom').value.trim();
+  var prenom=document.getElementById('e-prenom').value.trim();
+  var tel=document.getElementById('e-tel').value.trim();
+  var email=document.getElementById('e-email').value.trim();
+  var specialite=document.getElementById('e-specialite').value.trim();
+  var motivation=document.getElementById('e-motivation').value.trim();
+  var ok=true;
+  var checks=[
+    {fid:'ef-nom',test:!nom},{fid:'ef-prenom',test:!prenom},
+    {fid:'ef-tel',test:!tel},{fid:'ef-email',test:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)},
+    {fid:'ef-specialite',test:!specialite},
+  ];
+  checks.forEach(function(c){document.getElementById(c.fid).classList.toggle('bad',c.test);if(c.test)ok=false;});
+  if(!motivation){alert('Veuillez remplir le champ "Parlez-nous de vous".'); return;}
+  if(!ok){scrollTo(document.getElementById('ef-nom')); return;}
+  var btn=document.getElementById('btnEnsSubmit');
+  btn.disabled=true; btn.innerHTML='<i class="fi fi-rr-clock"></i> Envoi en cours...';
+  var languesTags=[].slice.call(document.querySelectorAll('#detail-Langues .niveau-detail-tag.active')).map(function(t){return t.textContent.trim();});
+  var formationDetail=document.getElementById('e-detail-formation')?document.getElementById('e-detail-formation').value.trim():'';
+  var niveauxList=[].slice.call(document.querySelectorAll('[name="e-niveau"]:checked')).map(function(i){
+    var val=i.value;
+    if(val==='Langues'&&languesTags.length>0) val+=' ('+languesTags.join(', ')+')';
+    if(val==='Formation'&&formationDetail) val+=' ('+formationDetail+')';
+    return val;
+  }).join(', ');
+  var formData=new FormData();
+  formData.append('type','enseignant');
+  formData.append('nom',nom); formData.append('prenom',prenom);
+  formData.append('tel',tel); formData.append('email',email);
+  formData.append('specialite',specialite);
+  formData.append('experience',document.getElementById('e-experience').value);
+  formData.append('motivation',motivation);
+  formData.append('niveaux',niveauxList);
+  var cvFile=document.getElementById('e-cvIn').files[0];
+  if(cvFile) formData.append('cv',cvFile);
+  fetch('../send_enseignant.php',{method:'POST',body:formData})
+  .then(function(res){return res.json();})
+  .then(function(data){
+    btn.disabled=false; btn.innerHTML='<i class="fi fi-rr-paper-plane"></i> Envoyer la Candidature';
+    if(data.success){
+      var ref='ENS-'+new Date().getFullYear()+'-'+Math.random().toString(36).substr(2,6).toUpperCase();
+      document.getElementById('refEns').textContent=ref;
+      document.getElementById('formEnsInner').style.display='none';
+      document.getElementById('successEns').classList.add('show');
+    } else { alert('Erreur : '+data.error); }
+  })
+  .catch(function(){ btn.disabled=false; btn.innerHTML='<i class="fi fi-rr-paper-plane"></i> Envoyer la Candidature'; alert('Erreur de connexion.'); });
+}
+
+function prevPhoto(inp){ if(inp.files&&inp.files[0]){ var r=new FileReader(); r.onload=function(e){document.getElementById('photoThumb').innerHTML='<img src="'+e.target.result+'"/>';}; r.readAsDataURL(inp.files[0]); } }
+function prevCV(inp){ if(inp.files&&inp.files[0]){ document.getElementById('e-cvText').textContent=inp.files[0].name; document.getElementById('e-cvIcon').className='fi fi-rr-check-circle'; document.getElementById('e-cvIcon').style.color='var(--green)'; } }
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Actualités — A&C Academy</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/responsive.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&family=Nunito:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css"/>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css"/>
+  <style>
+    :root{
+      --bg:#f5efe6;--bg2:#ebe2d3;
+      --ink:#2b1d13;--ink-soft:#5a4638;--muted:#8b7866;--line:#d9cbb6;
+      --primary:#c97b4a;--primary-deep:#8c4a24;
+    }
+    .actu-section{padding:60px 0 80px;background:var(--bg2);}
+    .actu-header{text-align:center;margin-bottom:48px;}
+    .actu-header .tag{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:50px;padding:6px 18px;font-size:.75rem;font-weight:600;letter-spacing:.5px;margin-bottom:16px;}
+    .actu-header h2{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:300;color:var(--ink);line-height:1.2;}
+    .actu-header p{color:var(--muted);font-size:.92rem;margin-top:8px;}
+    .actu-grid-full{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+    .actu-card-full{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:26px;transition:all .25s;position:relative;overflow:hidden;display:flex;flex-direction:column;}
+    .actu-card-full::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary-deep));opacity:0;transition:opacity .25s;}
+    .actu-card-full:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(43,29,19,.10);border-color:var(--primary);}
+    .actu-card-full:hover::before{opacity:1;}
+    .actu-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:50px;font-size:.72rem;font-weight:600;margin-bottom:12px;}
+    .badge-blue{background:rgba(43,29,19,.08);color:var(--ink);}
+    .badge-green{background:rgba(201,123,74,.12);color:var(--primary-deep);}
+    .badge-orange{background:var(--bg2);color:var(--muted);}
+    .badge-red{background:rgba(200,50,50,.10);color:#c03232;}
+    .actu-card-full .actu-date{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted);font-weight:500;margin-bottom:10px;}
+    .actu-card-full .actu-date i{color:var(--primary);font-size:.78rem;}
+    .actu-card-full h4{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:10px;line-height:1.4;}
+    .actu-card-full p{font-size:.85rem;color:var(--muted);line-height:1.7;flex:1;}
+    .actu-loading{text-align:center;padding:60px;color:var(--muted);}
+    .actu-loading i{font-size:2.5rem;display:block;margin-bottom:12px;color:var(--line);animation:spin 1.2s linear infinite;}
+    .actu-empty{text-align:center;padding:80px 20px;color:var(--muted);}
+    .actu-empty i{font-size:3rem;display:block;margin-bottom:16px;color:var(--line);}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:900px){.actu-grid-full{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:600px){.actu-grid-full{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo"><img src="../images/logo.png" alt="A&C Academy" class="logo-img"/></div>
+      <ul class="nav-links">
+        <li><a href="../index.html" data-i18n="nav_accueil">Accueil</a></li>
+        <li><a href="../index.html#apropos" data-i18n="nav_apropos">À propos</a></li>
+        <li><a href="../index.html#niveaux" data-i18n="nav_filieres">Filières</a></li>
+        <li><a href="actualites.html" class="active" data-i18n="nav_actualites">Actualités</a></li>
+        <li><a href="inscription.html" data-i18n="nav_inscription">Inscription</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <a href="inscription.html" class="btn-nav" data-i18n="nav_inscrire">S'inscrire</a>
+      <button class="sidebar-btn" id="burger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1 data-i18n="actu_page_titre">Actualités & Événements</h1>
+    <p data-i18n="actu_page_desc">Restez informé des dernières nouvelles de A&C Academy</p>
+  </section>
+
+  <section class="actu-section">
+    <div class="container">
+      <div id="actu-container">
+        <div class="actu-loading">
+          <i class="fi fi-rr-spinner"></i>
+          <p>Chargement des actualités...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../images/logo.png" alt="A&C Academy" class="logo-img" style="mix-blend-mode:screen;margin-bottom:12px;height:100px;width:auto;max-width:180px;"/>
+          <p data-i18n="footer_desc">Former les esprits de demain avec excellence et passion.</p>
+        </div>
+        <div class="footer-links">
+          <h4 data-i18n="footer_nav">Navigation</h4>
+          <ul>
+            <li><a href="../index.html" data-i18n="nav_accueil">Accueil</a></li>
+            <li><a href="../index.html#niveaux" data-i18n="nav_filieres">Filières</a></li>
+            <li><a href="actualites.html" data-i18n="nav_actualites">Actualités</a></li>
+            <li><a href="inscription.html" data-i18n="nav_inscription">Inscription</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4 data-i18n="nav_contact">Contact</h4>
+          <p><i class="fi fi-rr-phone-call" style="margin-right:8px;"></i>+213 657 10 17 66</p>
+          <p><i class="fi fi-rr-envelope" style="margin-right:8px;"></i>a.c.academy220@gmail.com</p>
+          <p><i class="fi fi-rr-marker" style="margin-right:8px;"></i>Sidi Bel Abbés, Algérie</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><p data-i18n="footer_copy">© 2025 A&C Academy. Tous droits réservés.</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+// ===== FETCH ACTUALITES FROM BDD =====
+const months_fr = ['','Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+
+fetch('api_actualites.php')
+  .then(r => r.json())
+  .then(data => {
+    const container = document.getElementById('actu-container');
+    if(!data || data.length === 0) {
+      container.innerHTML = '<div class="actu-empty"><i class="fi fi-rr-newspaper"></i><p>Aucune actualité pour le moment.</p></div>';
+      return;
+    }
+    let html = '<div class="actu-grid-full">';
+    data.forEach(a => {
+      const d = new Date(a.date_pub);
+      const dateStr = d.getDate() + ' ' + months_fr[d.getMonth()+1] + ' ' + d.getFullYear();
+      const color = a.badge_color || 'blue';
+      const badge = a.badge ? `<span class="actu-badge badge-${color}"><i class="fi fi-rr-tag"></i> ${a.badge}</span>` : '';
+      html += `
+        <div class="actu-card-full">
+          ${badge}
+          <div class="actu-date"><i class="fi fi-rr-calendar"></i> ${dateStr}</div>
+          <h4>${a.titre}</h4>
+          <p>${a.description.replace(/\n/g,'<br>')}</p>
+        </div>`;
+    });
+    html += '</div>';
+    container.innerHTML = html;
+  })
+  .catch(() => {
+    document.getElementById('actu-container').innerHTML =
+      '<div class="actu-empty"><i class="fi fi-rr-exclamation"></i><p>Impossible de charger les actualités.</p></div>';
+  });
+
+// ===== i18n =====
+const t = {
+  fr:{ nav_accueil:'Accueil',nav_apropos:'À propos',nav_filieres:'Filières',nav_actualites:'Actualités',nav_inscription:'Inscription',nav_contact:'Contact',nav_inscrire:"S'inscrire",actu_page_titre:'Actualités & Événements',actu_page_desc:'Restez informé des dernières nouvelles de A&C Academy',footer_desc:'Former les esprits de demain avec excellence et passion.',footer_nav:'Navigation',footer_copy:'© 2025 A&C Academy. Tous droits réservés.' },
+  en:{ nav_accueil:'Home',nav_apropos:'About',nav_filieres:'Programs',nav_actualites:'News',nav_inscription:'Enrollment',nav_contact:'Contact',nav_inscrire:'Enroll Now',actu_page_titre:'News & Events',actu_page_desc:'Stay informed about the latest news from A&C Academy',footer_desc:"Shaping tomorrow's minds with excellence and passion.",footer_nav:'Navigation',footer_copy:'© 2025 A&C Academy. All rights reserved.' },
+  ar:{ nav_accueil:'الرئيسية',nav_apropos:'من نحن',nav_filieres:'الأقسام',nav_actualites:'الأخبار',nav_inscription:'التسجيل',nav_contact:'اتصل بنا',nav_inscrire:'سجّل الآن',actu_page_titre:'الأخبار والفعاليات',actu_page_desc:'ابق على اطلاع بآخر أخبار أكاديمية A&C',footer_desc:'نبني عقول الغد بتميز وشغف.',footer_nav:'التنقل',footer_copy:'© 2025 أكاديمية A&C. جميع الحقوق محفوظة.' }
+};
+function setLang(lang){
+  localStorage.setItem('lang',lang);
+  document.documentElement.setAttribute('lang',lang);
+  document.documentElement.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+  const tr=t[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.getAttribute('data-i18n');if(tr[key])el.innerHTML=tr[key];});
+}
+const savedLang=localStorage.getItem('lang')||'fr';
+setLang(savedLang);
+  </script>
+</body>
+</html>

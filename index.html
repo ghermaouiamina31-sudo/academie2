@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A&C Academy — Excellence & Savoir</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cinzel:wght@300;400&family=Libre+Baskerville:ital@1&family=Parisienne&family=Pinyon+Script&family=Cormorant+Garamond:wght@300;400&family=DM+Sans:wght@300;400;500&family=Tajawal:wght@300;400;500;700&family=Fraunces:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css"/>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css"/>
+  <style>
+    .lang-globe { background:none; border:none; cursor:pointer; font-size:1.2rem; padding:4px 8px; border-radius:8px; transition:background 0.2s; display:flex; align-items:center; }
+    .lang-globe:hover { background:var(--light); }
+    .lang-selector { position:relative; }
+    .lang-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; background:white; border:1px solid #c8dde4; border-radius:12px; box-shadow:0 8px 24px rgba(26,58,74,0.12); overflow:hidden; min-width:160px; z-index:9999; }
+    .lang-menu.open { display:block; }
+    .lang-item { display:flex; align-items:center; gap:10px; padding:12px 16px; cursor:pointer; font-size:.9rem; font-weight:500; transition:background 0.15s; border-bottom:1px solid #e8f4f6; color:var(--text); }
+    .lang-item:last-child { border-bottom:none; }
+    .lang-item:hover { background:#f5f9fa; }
+    .lang-item.active { background:#f5f9fa; color:var(--primary); }
+    .icon-box { width:56px; height:56px; border-radius:14px; background:rgba(46,107,122,0.08); display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+    .icon-box i { font-size:1.4rem; color:var(--accent); }
+    .contact-item i { font-size:1.2rem; color:var(--accent); flex-shrink:0; margin-top:2px; }
+    .hero-tag i { font-size:.85rem; margin-right:6px; }
+    .apropos-list li i { color:var(--accent); margin-right:8px; }
+    [dir="rtl"] { font-family:'Tajawal',sans-serif; }
+    [dir="rtl"] .nav-container { flex-direction:row-reverse; }
+    [dir="rtl"] .nav-links { flex-direction:row-reverse; }
+    [dir="rtl"] .hero-content { text-align:right; }
+    [dir="rtl"] .hero-btns { flex-direction:row-reverse; }
+    [dir="rtl"] .apropos-grid { direction:rtl; }
+    [dir="rtl"] .apropos-list { text-align:right; }
+    [dir="rtl"] .section-header { direction:rtl; }
+    [dir="rtl"] .footer-grid { direction:rtl; text-align:right; }
+    [dir="rtl"] .contact-item { flex-direction:row-reverse; text-align:right; }
+    [dir="rtl"] .lang-menu { right:auto; left:0; }
+    [dir="rtl"] .actu-card { text-align:right; }
+    [dir="rtl"] .card { text-align:right; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+ 
+    .intro { position:fixed; inset:0; background:#1a1310; color:#f5efe6; z-index:99999; display:grid; place-items:center; overflow:hidden; transition:opacity .9s ease, visibility .9s ease; }
+    .intro.done { opacity:0; visibility:hidden; pointer-events:none; }
+    .intro::before { content:''; position:absolute; inset:0; background-image:radial-gradient(circle at 30% 40%, rgba(201,123,74,0.12), transparent 50%),radial-gradient(circle at 70% 60%, rgba(201,169,97,0.08), transparent 50%); }
+    .intro-stage { position:relative; width:100%; height:100%; display:grid; place-items:center; }
+    .intro-frame { position:relative; text-align:center; }
+    .logo-svg { width:clamp(260px, 50vw, 460px); height:auto; overflow:visible; }
+    .logo-svg .letter { fill:none; stroke:#f5efe6; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1200; stroke-dashoffset:1200; animation:draw 1.6s cubic-bezier(.65,.05,.36,1) forwards; }
+    .logo-svg .letter.amp { animation-delay:0.7s; }
+    .logo-svg .letter.c { animation-delay:1.1s; }
+    @keyframes draw { to { stroke-dashoffset:0; } }
+    .intro-tagline { margin-top:40px; font-family:'Fraunces',serif; font-size:clamp(18px,2vw,24px); font-weight:300; letter-spacing:0.08em; color:#d9cbb6; opacity:0; animation:fadeUp 0.8s ease 2.6s forwards; }
+    .intro-tagline span { display:inline-block; margin:0 0.25em; }
+    .intro-sub { margin-top:20px; font-size:13px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(245,239,230,0.4); opacity:0; animation:fadeUp 0.8s ease 3.0s forwards; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    .intro-lines { position:absolute; inset:0; pointer-events:none; }
+    .intro-lines .line { position:absolute; top:50%; left:50%; width:0; height:1px; background:linear-gradient(to right, transparent, rgba(245,239,230,0.3), transparent); transform-origin:left center; opacity:0; animation:radiate 1.2s ease 2.8s forwards; }
+    @keyframes radiate { 0% { opacity:0; width:0; } 40% { opacity:1; width:40vw; } 100% { opacity:0; width:60vw; } }
+    .intro-reveal-mask { position:absolute; inset:0; background:#f5f9fa; transform:scaleY(0); transform-origin:top; }
+    .intro.fading .intro-reveal-mask { animation:revealMask 0.9s cubic-bezier(.7,0,.3,1) forwards; }
+    @keyframes revealMask { to { transform:scaleY(1); transform-origin:bottom; } }
+    .intro-skip { position:absolute; bottom:32px; right:32px; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(245,239,230,0.4); border:1px solid rgba(245,239,230,0.2); padding:10px 16px; border-radius:999px; transition:all .2s; background:none; cursor:pointer; }
+    .intro-skip:hover { color:rgba(245,239,230,0.9); border-color:rgba(245,239,230,0.6); }
+    .intro-greetings { position:absolute; top:32px; left:0; right:0; text-align:center; font-family:'Fraunces',serif; font-size:14px; letter-spacing:0.15em; color:rgba(245,239,230,0.5); height:20px; }
+    .intro-greetings .g { position:absolute; left:50%; transform:translateX(-50%); opacity:0; }
+    .intro-greetings .g1 { animation:greetFlash 0.6s ease 0.0s forwards; }
+    .intro-greetings .g2 { animation:greetFlash 0.6s ease 0.5s forwards; }
+    .intro-greetings .g3 { animation:greetFlash 0.6s ease 1.0s forwards; }
+    .intro-greetings .g4 { animation:greetStay 1.0s ease 1.6s forwards; }
+    @keyframes greetFlash { 0% { opacity:0; transform:translate(-50%,8px); } 50% { opacity:1; transform:translate(-50%,0); } 100% { opacity:0; transform:translate(-50%,-8px); } }
+    @keyframes greetStay { 0% { opacity:0; transform:translate(-50%,8px); } 30%,100% { opacity:1; transform:translate(-50%,0); } }
+  </style>
+</head>
+<body>
+ 
+  <div class="intro" id="intro">
+    <div class="intro-greetings">
+      <span class="g g1">Bienvenue</span>
+      <span class="g g2">Welcome</span>
+      <span class="g g3">مرحبا</span>
+      <span class="g g4">A&amp;C ACADEMY</span>
+    </div>
+    <div class="intro-lines">
+      <div class="line" style="transform:rotate(0deg)"></div>
+      <div class="line" style="transform:rotate(60deg)"></div>
+      <div class="line" style="transform:rotate(120deg)"></div>
+      <div class="line" style="transform:rotate(180deg)"></div>
+      <div class="line" style="transform:rotate(240deg)"></div>
+      <div class="line" style="transform:rotate(300deg)"></div>
+    </div>
+    <div class="intro-stage">
+      <div class="intro-frame">
+        <svg class="logo-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+          <path class="letter a"   d="M 80 160 L 150 40 L 220 160 M 110 120 L 190 120"/>
+          <path class="letter amp" d="M 330 90 C 330 70, 310 60, 295 70 C 280 80, 285 105, 310 120 C 340 138, 370 145, 370 125 C 370 105, 340 95, 320 110 C 295 130, 285 160, 330 160 L 390 160"/>
+          <path class="letter c"   d="M 540 70 C 520 50, 480 45, 455 65 C 425 90, 425 130, 455 155 C 480 175, 520 170, 540 150"/>
+        </svg>
+        <div class="intro-tagline"><span>A &amp; C</span><span>·</span><span>ACADEMY</span></div>
+        <div class="intro-sub">Là où les esprits s'éveillent</div>
+      </div>
+    </div>
+    <div class="intro-reveal-mask"></div>
+    <button class="intro-skip" onclick="skipIntro()">Skip ›</button>
+  </div>
+ 
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo"><img src="images/logo.png" alt="A&C Academy" class="logo-img"/></div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active" data-i18n="nav_accueil">Accueil</a></li>
+        <li><a href="#apropos" data-i18n="nav_apropos">À propos</a></li>
+        <li><a href="#niveaux" data-i18n="nav_filieres">Filières</a></li>
+        <li><a href="pages/actualites.html" data-i18n="nav_actualites">Actualités</a></li>
+        <li><a href="pages/inscription.html" data-i18n="nav_inscription">Inscription</a></li>
+        <li><a href="pages/contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+      <a href="pages/inscription.html" class="btn-nav" data-i18n="nav_inscrire">S'inscrire</a>
+      <button class="sidebar-btn" id="burger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+ 
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tag"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="hero_tag">Bienvenue à A&C Academy</span></p>
+      <h1 data-i18n="hero_titre">L'excellence académique,<br>une <em>aventure</em> humaine.</h1>
+      <p class="hero-desc" data-i18n="hero_desc">A&C Academy accompagne vos enfants du primaire au lycée et propose des formations en langues, en communication et en compétences pour la vie.</p>
+      <div class="hero-btns">
+        <a href="pages/inscription.html" class="btn-primary"><i class="fi fi-rr-user-add" style="margin-right:8px;"></i><span data-i18n="hero_btn1">S'inscrire</span></a>
+        <a href="#apropos" class="btn-secondary-dark"><i class="fi fi-rr-search" style="margin-right:8px;"></i><span data-i18n="hero_btn2">Découvrir</span></a>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="apropos" id="apropos">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag" data-i18n="apropos_tag">À propos de nous</span>
+        <h2 data-i18n="apropos_titre">Une académie engagée<br>pour votre avenir</h2>
+      </div>
+      <div class="apropos-grid">
+        <div class="apropos-text">
+          <p data-i18n="apropos_p1">A&C Academy est un établissement privé de référence.</p>
+          <p data-i18n="apropos_p2">Du primaire jusqu'à la formation professionnelle.</p>
+          <ul class="apropos-list">
+            <li><i class="fi fi-rr-check-circle"></i> <span data-i18n="apropos_l1">Programme national enrichi</span></li>
+            <li><i class="fi fi-rr-check-circle"></i> <span data-i18n="apropos_l2">Suivi individualisé de chaque élève</span></li>
+            <li><i class="fi fi-rr-check-circle"></i> <span data-i18n="apropos_l3">Cours de langues et communication</span></li>
+            <li><i class="fi fi-rr-check-circle"></i> <span data-i18n="apropos_l4">Formations professionnelles certifiées</span></li>
+            <li><i class="fi fi-rr-check-circle"></i> <span data-i18n="apropos_l5">Infrastructure moderne et sécurisée</span></li>
+          </ul>
+        </div>
+        <div class="apropos-img">
+          <img src="images/logo.png" alt="A&C Academy" style="width:100%; height:600px; object-fit:contain; border-radius:12px; padding:40px;"/>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="niveaux" id="niveaux">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag" data-i18n="filieres_tag">Nos filières</span>
+        <h2 data-i18n="filieres_titre">Un parcours complet<br>pour chaque élève</h2>
+      </div>
+      <div class="cards-grid">
+        <div class="card"><div class="icon-box"><i class="fi fi-rr-book-open-cover"></i></div><h3 data-i18n="f1_titre">Primaire</h3><p data-i18n="f1_desc">De la 1ère à la 5ème année.</p><a href="pages/inscription.html" class="card-link" data-i18n="card_inscrire">S'inscrire →</a></div>
+        <div class="card"><div class="icon-box"><i class="fi fi-rr-school"></i></div><h3 data-i18n="f2_titre">CEM</h3><p data-i18n="f2_desc">De la 1ère à la 4ème AM.</p><a href="pages/inscription.html" class="card-link" data-i18n="card_inscrire">S'inscrire →</a></div>
+        <div class="card"><div class="icon-box"><i class="fi fi-rr-graduation-cap"></i></div><h3 data-i18n="f3_titre">Lycée</h3><p data-i18n="f3_desc">De la 1ère à la 3ème AS.</p><a href="pages/inscription.html" class="card-link" data-i18n="card_inscrire">S'inscrire →</a></div>
+        <div class="card"><div class="icon-box"><i class="fi fi-rr-language"></i></div><h3 data-i18n="f4_titre">Langues & Communication</h3><p data-i18n="f4_desc">Arabe, Français, Anglais.</p><a href="pages/inscription.html" class="card-link" data-i18n="card_inscrire">S'inscrire →</a></div>
+        <div class="card"><div class="icon-box"><i class="fi fi-rr-briefcase"></i></div><h3 data-i18n="f5_titre">Formation</h3><p data-i18n="f5_desc">Formations professionnelles certifiées.</p><a href="pages/inscription.html" class="card-link" data-i18n="card_inscrire">S'inscrire →</a></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ACTUALITES DYNAMIQUES -->
+  <section class="actualites-preview">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag" data-i18n="actu_tag">Actualités</span>
+        <h2 data-i18n="actu_titre">Dernières nouvelles</h2>
+      </div>
+      <div class="actu-grid" id="actu-grid-home">
+        <div style="text-align:center;padding:40px;color:var(--muted,#888);grid-column:1/-1;">
+          <i class="fi fi-rr-spinner" style="font-size:1.5rem;display:block;margin-bottom:8px;animation:spin 1s linear infinite;"></i>
+          Chargement...
+        </div>
+      </div>
+      <div class="center-btn">
+        <a href="pages/actualites.html" class="btn-primary"><i class="fi fi-rr-newspaper" style="margin-right:8px;"></i><span data-i18n="actu_voir">Voir toutes les actualités</span></a>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="cta-section">
+    <div class="container">
+      <h2 data-i18n="cta_titre">Prêt à rejoindre A&C Academy ?</h2>
+      <p data-i18n="cta_desc">Inscrivez-vous dès maintenant.</p>
+      <a href="pages/inscription.html" class="btn-primary"><i class="fi fi-rr-user-add" style="margin-right:8px;"></i><span data-i18n="cta_btn">Commencer l'inscription</span></a>
+    </div>
+  </section>
+ 
+  <section class="contact-preview">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 data-i18n="contact_titre">Nous contacter</h3>
+          <div class="contact-item"><i class="fi fi-rr-marker"></i><p data-i18n="contact_adresse">Sidi Bel Abbés, Algérie</p></div>
+          <div class="contact-item"><i class="fi fi-rr-phone-call"></i><p>+213 657 10 17 66</p></div>
+          <div class="contact-item"><i class="fi fi-rr-envelope"></i><p>a.c.academy220@gmail.com</p></div>
+          <div class="contact-item"><i class="fi fi-rr-clock"></i><p data-i18n="contact_horaire">Dim–Jeu : 8h00 – 17h00</p></div>
+        </div>
+        <div class="map-placeholder" style="border-radius:16px;overflow:hidden;height:340px;">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5755.10808941656!2d-0.6375623410569771!3d35.20810746401201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7f012439e40fff%3A0xaf2005e6259df3d5!2sSmart%20School%20-%20Ecole%20de%20langue!5e0!3m2!1sfr!2sdz!4v1778682037717!5m2!1sfr!2sdz" width="100%" height="340" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="A&C Academy" class="logo-img" style="mix-blend-mode:screen; margin-bottom:12px; height:200px; width:auto; max-width:280px;"/>
+          <p data-i18n="footer_desc">L'excellence académique, une aventure humaine.</p>
+        </div>
+        <div class="footer-links">
+          <h4 data-i18n="footer_nav">Navigation</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav_accueil">Accueil</a></li>
+            <li><a href="#niveaux" data-i18n="nav_filieres">Filières</a></li>
+            <li><a href="pages/actualites.html" data-i18n="nav_actualites">Actualités</a></li>
+            <li><a href="pages/inscription.html" data-i18n="nav_inscription">Inscription</a></li>
+            <li><a href="pages/contact.html" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4 data-i18n="nav_contact">Contact</h4>
+          <p><i class="fi fi-rr-phone-call" style="margin-right:8px;"></i>+213 657 10 17 66</p>
+          <p><i class="fi fi-rr-envelope" style="margin-right:8px;"></i>a.c.academy220@gmail.com</p>
+          <p><i class="fi fi-rr-marker" style="margin-right:8px;"></i>Sidi Bel Abbés, Algérie</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><p data-i18n="footer_copy">© 2026 A&C Academy. Tous droits réservés.</p></div>
+    </div>
+  </footer>
+ 
+  <script src="js/main.js"></script>
+  <script>
+  function skipIntro() {
+    const el = document.getElementById('intro');
+    el.classList.add('fading');
+    setTimeout(() => el.classList.add('done'), 900);
+    sessionStorage.setItem('introShown','1');
+  }
+  if (sessionStorage.getItem('introShown')) {
+    document.getElementById('intro').style.display = 'none';
+  } else {
+    setTimeout(skipIntro, 4800);
+  }
+  </script>
+ 
+  <!-- FETCH ACTUALITES FROM BDD -->
+  <script>
+  const months_fr = ['','Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  fetch('pages/api_actualites.php')
+    .then(r => r.json())
+    .then(data => {
+      const grid = document.getElementById('actu-grid-home');
+      if(!data || data.length === 0) {
+        grid.innerHTML = '<p style="text-align:center;color:var(--muted,#888);grid-column:1/-1;">Aucune actualité pour le moment.</p>';
+        return;
+      }
+      const items = data.slice(0, 3);
+      grid.innerHTML = items.map(a => {
+        const d = new Date(a.date_pub);
+        const dateStr = d.getDate() + ' ' + months_fr[d.getMonth()+1] + ' ' + d.getFullYear();
+        return `<div class="actu-card">
+          <div class="actu-date"><i class="fi fi-rr-calendar" style="margin-right:6px;"></i>${dateStr}</div>
+          <h4>${a.titre}</h4>
+          <p>${a.description.substring(0,100)}${a.description.length > 100 ? '...' : ''}</p>
+          <a href="pages/actualites.html">Lire la suite <i class="fi fi-rr-arrow-right" style="margin-left:4px;"></i></a>
+        </div>`;
+      }).join('');
+    })
+    .catch(() => {
+      document.getElementById('actu-grid-home').innerHTML =
+        '<p style="text-align:center;color:var(--muted,#888);grid-column:1/-1;">Impossible de charger les actualités.</p>';
+    });
+  </script>
+ 
+  <script>
+const translations = {
+  fr: {
+    nav_accueil:'Accueil', nav_apropos:'À propos', nav_filieres:'Filières',
+    nav_actualites:'Actualités', nav_inscription:'Inscription',
+    nav_contact:'Contact', nav_inscrire:"S'inscrire",
+    hero_tag:'Bienvenue à A&C Academy',
+    hero_titre:'Former les esprits de demain',
+    hero_desc:"Un enseignement d'excellence du primaire jusqu'à la formation professionnelle.",
+    hero_btn1:"S'inscrire", hero_btn2:'Découvrir',
+    apropos_tag:'À propos de nous',
+    apropos_titre:'Une académie engagée<br>pour votre avenir',
+    apropos_p1:"A&C Academy est un établissement privé de référence qui accompagne les élèves de tous niveaux dans un environnement moderne, bienveillant et stimulant.",
+    apropos_p2:"Du primaire jusqu'à la formation professionnelle, nous offrons un parcours complet et personnalisé pour chaque apprenant.",
+    apropos_l1:'Programme national enrichi', apropos_l2:'Suivi individualisé de chaque élève',
+    apropos_l3:'Cours de langues et communication', apropos_l4:'Formations professionnelles certifiées',
+    apropos_l5:'Infrastructure moderne et sécurisée',
+    filieres_tag:'Nos filières', filieres_titre:'Un parcours complet<br>pour chaque élève',
+    f1_titre:'Primaire', f1_desc:"De la 1ère à la 5ème année.",
+    f2_titre:'CEM', f2_desc:"De la 1ère à la 4ème AM.",
+    f3_titre:'Lycée', f3_desc:"De la 1ère à la 3ème AS.",
+    f4_titre:'Langues & Communication', f4_desc:"Arabe, Français, Anglais.",
+    f5_titre:'Formation', f5_desc:"Formations professionnelles certifiées.",
+    card_inscrire:"S'inscrire →",
+    actu_tag:'Actualités', actu_titre:'Dernières nouvelles',
+    actu_voir:'Voir toutes les actualités',
+    cta_titre:'Prêt à rejoindre A&C Academy ?', cta_desc:"Inscrivez-vous dès maintenant.", cta_btn:"Commencer l'inscription",
+    contact_titre:'Nous contacter', contact_adresse:'Sidi Bel Abbés, Algérie', contact_horaire:'Dim–Jeu : 8h00 – 17h00',
+    footer_desc:'Former les esprits de demain avec excellence et passion.', footer_nav:'Navigation', footer_copy:'© 2026 A&C Academy. Tous droits réservés.'
+  },
+  en: {
+    nav_accueil:'Home', nav_apropos:'About', nav_filieres:'Programs',
+    nav_actualites:'News', nav_inscription:'Enrollment', nav_contact:'Contact', nav_inscrire:'Enroll Now',
+    hero_tag:'Welcome to A&C Academy', hero_titre:"Shaping tomorrow's minds",
+    hero_desc:'Excellence in education from primary school to professional training.',
+    hero_btn1:'Enroll Now', hero_btn2:'Discover', apropos_tag:'About Us',
+    apropos_titre:'An academy committed<br>to your future',
+    apropos_p1:"A&C Academy is a leading private institution that supports students at all levels.",
+    apropos_p2:"From primary school to professional training, we offer a complete learning path.",
+    apropos_l1:'Enriched national curriculum', apropos_l2:'Personalized follow-up',
+    apropos_l3:'Language and communication courses', apropos_l4:'Certified professional training', apropos_l5:'Modern and secure infrastructure',
+    filieres_tag:'Our Programs', filieres_titre:'A complete path<br>for every student',
+    f1_titre:'Primary School', f1_desc:'From 1st to 5th grade.',
+    f2_titre:'Middle School', f2_desc:'From 1st to 4th year.',
+    f3_titre:'High School', f3_desc:'From 1st to 3rd year.',
+    f4_titre:'Languages & Communication', f4_desc:'Arabic, French, English.',
+    f5_titre:'Professional Training', f5_desc:'Certified professional training.',
+    card_inscrire:'Enroll →', actu_tag:'News', actu_titre:'Latest News',
+    actu_voir:'View all news',
+    cta_titre:'Ready to join A&C Academy?', cta_desc:'Enroll now.', cta_btn:'Start Enrollment',
+    contact_titre:'Contact Us', contact_adresse:'Sidi Bel Abbés, Algeria', contact_horaire:'Sun–Thu: 8:00 AM – 5:00 PM',
+    footer_desc:"Shaping tomorrow's minds with excellence.", footer_nav:'Navigation', footer_copy:'© 2026 A&C Academy. All rights reserved.'
+  },
+  ar: {
+    nav_accueil:'الرئيسية', nav_apropos:'من نحن', nav_filieres:'الأقسام',
+    nav_actualites:'الأخبار', nav_inscription:'التسجيل', nav_contact:'اتصل بنا', nav_inscrire:'سجّل الآن',
+    hero_tag:'مرحباً بكم في أكاديمية A&C', hero_titre:'نبني عقول الغد',
+    hero_desc:'تعليم متميز من المرحلة الابتدائية إلى التكوين المهني.',
+    hero_btn1:'سجّل الآن', hero_btn2:'اكتشف', apropos_tag:'من نحن',
+    apropos_titre:'أكاديمية ملتزمة<br>بمستقبلك',
+    apropos_p1:'أكاديمية A&C مؤسسة خاصة رائدة.',
+    apropos_p2:'من المرحلة الابتدائية إلى التكوين المهني.',
+    apropos_l1:'برنامج وطني مُعزَّز', apropos_l2:'متابعة فردية لكل طالب',
+    apropos_l3:'دورات لغات وتواصل', apropos_l4:'تكوين مهني معتمد', apropos_l5:'بنية تحتية حديثة وآمنة',
+    filieres_tag:'أقسامنا', filieres_titre:'مسار متكامل<br>لكل طالب',
+    f1_titre:'الابتدائي', f1_desc:'من السنة الأولى إلى الخامسة.',
+    f2_titre:'المتوسط', f2_desc:'من السنة الأولى إلى الرابعة.',
+    f3_titre:'الثانوي', f3_desc:'من السنة الأولى إلى الثالثة.',
+    f4_titre:'اللغات والتواصل', f4_desc:'العربية والفرنسية والإنجليزية.',
+    f5_titre:'التكوين المهني', f5_desc:'تكوينات مهنية معتمدة.',
+    card_inscrire:'سجّل ←', actu_tag:'الأخبار', actu_titre:'آخر الأخبار',
+    actu_voir:'عرض جميع الأخبار',
+    cta_titre:'هل أنت مستعد للانضمام؟', cta_desc:'سجّل الآن.', cta_btn:'ابدأ التسجيل',
+    contact_titre:'اتصل بنا', contact_adresse:'سيدي بلعباس، الجزائر', contact_horaire:'الأحد – الخميس: 8:00 – 17:00',
+    footer_desc:'نبني عقول الغد بتميز وشغف.', footer_nav:'التنقل', footer_copy:'© 2026 أكاديمية A&C. جميع الحقوق محفوظة.'
+  }
+};
+function setLang(lang) {
+  localStorage.setItem('lang', lang);
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if(t[key]) el.innerHTML = t[key]; });
+  document.title = lang==='ar' ? 'أكاديمية A&C — التميز والمعرفة' : lang==='en' ? 'A&C Academy — Excellence & Knowledge' : 'A&C Academy — Excellence & Savoir';
+}
+const savedLang = localStorage.getItem('lang') || 'fr';
+setLang(savedLang);
+  </script>
+</body>
+</html>
